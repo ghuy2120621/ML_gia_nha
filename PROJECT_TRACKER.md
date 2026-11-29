@@ -42,7 +42,7 @@ requirements.txt
 | 7 | Thử nghiệm 3: mô hình nâng cao | ✅ Hoàn thành | Autoencoder NumPy + Ridge head; kém Lasso trên validation/CV; xem `reports/07_exp3_hybrid.md`. |
 | 8 | So sánh và chọn mô hình | ✅ Hoàn thành | Rubric trọng số chọn Lasso (4,35/5); xem `reports/09_model_comparison.md`. Test chưa dùng ở bước chọn. |
 | 9 | Đánh giá cuối | ✅ Hoàn thành | Đánh giá test một lần; báo cáo metric, phần dư theo tháng/nhóm giá và hệ số ở `reports/10_final_test.md`. |
-| 10 | Đóng gói và báo cáo | ✅ Hoàn thành | Pipeline và Lasso tự cài ở `models/vietnam_house_lasso.pkl`; CLI dự đoán, README và `reports/final_project_report.md`. Demo web/Docker được bỏ qua vì tùy chọn. |
+| 10 | Đóng gói và báo cáo | ✅ Hoàn thành | Pipeline và Lasso tự cài ở `models/vietnam_house_lasso.pkl`; CLI JSON, form web local, README và báo cáo tổng kết. Docker vẫn là tùy chọn. |
 
 ## Nhật ký thử nghiệm
 
@@ -98,7 +98,8 @@ requirements.txt
 
 ## Trạng thái hoàn tất
 
-- Phạm vi dự án nghiên cứu/CLI trong đề bài ban đầu đã hoàn thành; Docker và web demo là tùy chọn, không thuộc tiêu chí hoàn tất hiện tại.
+- Phạm vi dự án nghiên cứu, CLI và form web local đã hoàn thành; Docker là tùy chọn triển khai.
+- Form web ẩn ngày đăng, cố định năm 2026 và dùng mốc nội bộ 2026-03-30; hiển thị rõ mốc tham chiếu 03/2026, không gọi đây là dự báo trung bình năm.
 - Artifact hiện tại chỉ được bảo chứng bởi đánh giá test alpha=0,001/200 vòng trong `reports/10_final_test.md`.
 - Ứng viên alpha=1e-5/1.000 vòng chỉ có kết quả train/CV/validation, còn cải thiện ở biên khảo sát và chưa hội tụ theo tolerance; chưa triển khai ứng viên này.
 - Chỉ mở lại việc nâng cấp mô hình khi có dữ liệu mới sau snapshot hiện tại. Định nghĩa holdout tương lai trước khi chọn mô hình, rồi chấm holdout đó một lần.

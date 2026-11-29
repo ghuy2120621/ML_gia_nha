@@ -94,7 +94,7 @@ python -m src.predict_house examples/house_input.json
 - Sweep sau đó tìm thấy ứng viên alpha 0,00001/1.000 vòng tốt hơn trên CV/validation nhưng vẫn cải thiện ở lưới cuối và chưa hội tụ; chưa thay mô hình đã lưu.
 - MLP/autoencoder dùng sample giới hạn; TN3 còn bỏ một phần đặc trưng vị trí nên không so sánh hoàn toàn cùng bộ đầu vào.
 - Công việc tiếp theo để nâng cấp mô hình là thu thập snapshot mới sau 2026-03-30, định nghĩa holdout thời gian tương lai trước khi chọn mô hình, rồi chỉ đánh giá ứng viên đã khóa trên holdout mới một lần. Không thể kết luận ứng viên alpha 0,00001/1.000 vòng tốt hơn trên dữ liệu ngoài mẫu từ kết quả hiện có.
-- Docker và giao diện web không cần cho bản nghiên cứu/CLI hiện tại.
+- Giao diện web local đã được bổ sung để nhập thông tin căn nhà và xem dự đoán. Form cố định năm 2026, dùng mốc tham chiếu 03/2026; kết quả không phải dự báo trung bình cả năm. Docker vẫn tùy chọn cho triển khai.
 
 ## Tệp liên quan
 

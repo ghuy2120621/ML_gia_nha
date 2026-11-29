@@ -69,4 +69,28 @@ python -m src.predict_house examples/house_input.json
 
 `area` và `published_at` là bắt buộc. Các thuộc tính còn lại có thể bỏ qua hoặc đặt `null`; pipeline sẽ điền giá trị thiếu theo thống kê đã học lúc fit. Địa danh nên dùng đúng cách viết trong dữ liệu huấn luyện (ví dụ `province_name: "Hồ Chí Minh"`, `district_name: "1"`), nếu không OneHotEncoder sẽ coi đó là nhóm chưa thấy. Kết quả là giá niêm yết ước tính bằng VND. Dự đoán ngoài khoảng thời gian dữ liệu (2025-06 đến 2026-03) là ngoại suy, độ tin cậy chưa được xác nhận.
 
+## Giao diện web dự đoán giá nhà
+
+Giao diện web dùng thư viện chuẩn `http.server` của Python (`src/web_app.py`) và tài nguyên tĩnh trong `src/web/`, không cần cài thêm thư viện ngoài `requirements.txt`.
+
+Sau khi cài đặt môi trường ảo và các gói trong `requirements.txt`, chạy từ thư mục gốc repository:
+
+```powershell
+python -m src.web_app
+```
+
+Hoặc gọi trực tiếp từ `.venv` và tùy chọn cổng:
+
+```powershell
+.venv\Scripts\python.exe -m src.web_app --port 8000
+```
+
+Sau đó mở trình duyệt tại `http://127.0.0.1:8000`. Giao diện không yêu cầu ngày đăng; năm ước tính được đặt cố định là 2026 và dùng mốc nội bộ `2026-03-30` (tháng cuối của dữ liệu) để tạo đặc trưng thời gian. Kết quả là giá niêm yết ước tính cho loại tài sản `Nhà`, hiển thị bằng VND. Đây là ước tính theo mốc dữ liệu 03/2026, không phải dự báo trung bình cả năm hay mặt bằng giá cuối năm 2026.
+
+Để chạy bộ kiểm thử đơn vị cho CLI, validation và web handler:
+
+```powershell
+python -m unittest discover -s tests -v
+```
+
 Mô hình được lưu bằng pickle; chỉ nạp artifact đáng tin cậy do dự án tạo ra, không dùng file pickle tải từ nguồn lạ.

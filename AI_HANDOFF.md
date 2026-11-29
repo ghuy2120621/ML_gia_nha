@@ -12,7 +12,8 @@ Bạn đang tiếp quản dự án trong repository này. Hãy đọc `AI_HANDOF
 - Kết quả test trong `reports/10_final_test.md` chỉ áp dụng cho artifact alpha=0,001/200 vòng; không gán kết quả này cho bất kỳ cấu hình mới nào.
 - Ứng viên CV/validation tốt hơn hiện có alpha=1e-5/1.000 vòng, nhưng relative step vẫn cao hơn tolerance, tiếp tục cải thiện ở biên 1.000 vòng, và chưa có holdout độc lập. Artifact/CLI chưa đổi.
 - Không commit thư mục `data/`, dữ liệu Parquet, dự đoán từng tin hoặc thông tin nhạy cảm. `.gitignore` đã chặn dữ liệu và predictions row-level.
-- Không thêm Docker hoặc giao diện web nếu chưa có nhu cầu triển khai cụ thể. CLI dự đoán đã có.
+- CLI và giao diện web chạy local đã có. Form web cố định năm 2026 và dùng mốc nội bộ 2026-03-30; đây là mốc tham chiếu dữ liệu, không phải dự báo trung bình/cập nhật giá cả năm.
+- Không thêm Docker nếu chưa có nhu cầu triển khai cụ thể.
 - Trước khi thay artifact bằng ứng viên mới, cần có dữ liệu thời gian mới và holdout tương lai được định nghĩa trước; không tái sử dụng test cũ.
 
 ## Mục tiêu dự án
@@ -82,11 +83,13 @@ MAPE rất cao do giá rất nhỏ trong test; metric giá gốc nhạy với ou
 - `src/models/lasso_iteration_sweep.py`: đường học theo vòng lặp và alpha.
 - `src/models/check_optimizer.py`: self-check hệ số với sklearn trên dữ liệu tổng hợp.
 - `src/final_evaluation.py`: **không chạy lại**; đã dùng để chấm test cũ.
-- `src/predict_house.py`: CLI dự đoán từ JSON.
+- `src/predict_house.py`: CLI dự đoán từ JSON và helper dùng chung.
+- `src/web_app.py`, `src/web/`: form web local; không yêu cầu ngày đăng, backend tự gán mốc 2026-03-30.
 - `examples/house_input.json`: input mẫu.
 - `reports/01_eda.md`–`reports/16_*.md`: EDA, quy trình, thử nghiệm, test và sweep mới.
 - `reports/final_project_report.md`: báo cáo tổng hợp; `PROJECT_PLAN.md`: trạng thái/kế hoạch solo.
 - `requirements.txt`: sklearn 1.8.0 được pin vì pickle; thư viện khác hiện chưa pin.
+- `tests/test_web_and_predict.py`: kiểm thử CLI, validation và HTTP handler; cập nhật cùng giao diện năm 2026.
 
 ## Lệnh thường dùng
 
@@ -121,7 +124,7 @@ Các sweep alpha/iteration mỗi lệnh mất vài phút; lệnh và kết quả
 ## Git snapshot
 
 - Nhánh đang dùng: `develop`.
-- Commit gần nhất tại lúc tạo file này: `35b9ca4` (`Add detailed AI project handoff`), đã push lên `origin/develop`.
+- Trước khi bổ sung giao diện web, `develop` ở commit `27f2afc` (`Clarify project completion and model follow-up`), đã push lên `origin/develop`.
 - `main` chưa được cập nhật từ commit khởi tạo; không tự merge/push main.
 - Working tree đang sạch trước khi thêm file này.
 
