@@ -6,6 +6,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from .comparable_prices import AREA_BANDS
+
 
 ROOT = Path(__file__).resolve().parents[1]
 SPLITS = ROOT / "data" / "processed" / "splits"
@@ -13,9 +15,12 @@ REPORTS = ROOT / "reports"
 OUTPUT = ROOT / "src" / "web" / "dashboard_data.json"
 
 
-def _market_summary() -> tuple[list[dict], dict, str]:
+def _market_summary() -> tuple[list[dict], dict, str, dict[str, list[dict]]]:
     parts = [
-        pd.read_parquet(SPLITS / f"{name}.parquet", columns=["published_at", "price", "area", "province_name"])
+        pd.read_parquet(
+            SPLITS / f"{name}.parquet",
+            columns=["published_at", "price", "area", "province_name", "district_name"],
+        )
         for name in ("train", "validation")
     ]
     data = pd.concat(parts, ignore_index=True)
@@ -43,7 +48,37 @@ def _market_summary() -> tuple[list[dict], dict, str]:
         "total_listings": int(data.shape[0]),
         "province_count": int(grouped.shape[0]),
         "highest_median": highest,
-    }, f"{start} – {end}"
+    }, f"{start} – {end}", _area_comparisons(data)
+
+
+def _area_comparisons(data: pd.DataFrame) -> dict[str, list[dict]]:
+    comparable = data.loc[
+        data["area"].gt(0)
+        & np.isfinite(data["area"])
+        & data["district_name"].notna()
+    ].copy()
+    edges = [band[0] for band in AREA_BANDS] + [AREA_BANDS[-1][1]]
+    labels = [band[2] for band in AREA_BANDS]
+    comparable["area_band"] = pd.cut(
+        comparable["area"], bins=edges, labels=labels, right=False
+    )
+    comparable["price_per_m2"] = comparable["price"] / comparable["area"]
+    comparable = comparable.loc[comparable["area_band"].notna()]
+
+    def summarize(keys: list[str]) -> list[dict]:
+        result = comparable.groupby(keys, observed=True, sort=False).agg(
+            rows=("price", "size"),
+            median_listing_price_vnd=("price", "median"),
+            median_price_per_m2_vnd=("price_per_m2", "median"),
+        ).reset_index()
+        result = result.astype(object).where(pd.notna(result), None)
+        return result.to_dict(orient="records")
+
+    return {
+        "by_district": summarize(["province_name", "district_name", "area_band"]),
+        "by_province": summarize(["province_name", "area_band"]),
+        "national": summarize(["area_band"]),
+    }
 
 
 def _evaluation_summary() -> dict:
@@ -101,7 +136,7 @@ def _evaluation_summary() -> dict:
 
 
 def main() -> None:
-    market_rows, market_totals, market_period = _market_summary()
+    market_rows, market_totals, market_period, area_comparisons = _market_summary()
     data = {
         "source": "tinixai/vietnam-real-estates",
         "market": {
@@ -109,6 +144,7 @@ def main() -> None:
             "period": market_period,
             "scope": "Train + validation; chỉ nhà riêng có giá dương và địa phương hợp lệ; không gồm test.",
             "by_province": market_rows,
+            "area_comparisons": area_comparisons,
         },
         "evaluation": _evaluation_summary(),
         "test_used": False,

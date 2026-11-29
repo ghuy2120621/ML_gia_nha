@@ -12,6 +12,7 @@ from pathlib import Path
 from typing import Any
 
 from .features import CATEGORICAL_FEATURES
+from .comparable_prices import price_guidance
 from .predict_house import (
     ALLOWED,
     ARTIFACT,
@@ -27,7 +28,6 @@ WEB_DIR = Path(__file__).resolve().parent / "web"
 MAX_BODY_BYTES = 64 * 1024
 ESTIMATE_YEAR = 2026
 REFERENCE_DATE = "2026-03-30"
-REFERENCE_PERIOD_LABEL = "03/2026"
 WEB_ALLOWED = ALLOWED - {"published_at"}
 POSITIVE_OPTIONAL_FIELDS = {
     "frontage_width": "Chiều rộng mặt tiền phải lớn hơn 0 m.",
@@ -56,6 +56,12 @@ class ModelService:
         self.artifact: dict[str, Any] | None = None
         self.load_error: str | None = None
         self.categories: dict[str, list[str]] = {name: [] for name in CATEGORICAL_FEATURES}
+        self.dashboard_data: dict[str, Any] = {}
+        try:
+            dashboard_path = WEB_DIR / "dashboard_data.json"
+            self.dashboard_data = json.loads(dashboard_path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            pass
         self.reload()
 
     def reload(self) -> None:
@@ -190,6 +196,11 @@ def handle_predict_request(raw: Any, service: ModelService) -> tuple[int, dict[s
     try:
         price_vnd = predict_from_artifact(payload, service.artifact)
         summary = format_vnd_summary(price_vnd)
+        guidance = price_guidance(
+            service.dashboard_data.get("market", {}).get("area_comparisons", {}),
+            payload,
+            price_vnd,
+        )
     except Exception as error:
         return HTTPStatus.INTERNAL_SERVER_ERROR, {
             "ok": False,
@@ -206,8 +217,7 @@ def handle_predict_request(raw: Any, service: ModelService) -> tuple[int, dict[s
             for key in ("province_name", "district_name", "ward_name")
         },
         "estimate_year": ESTIMATE_YEAR,
-        "reference_period": REFERENCE_PERIOD_LABEL,
-        "training_range": TRAIN_DATE_RANGE_LABEL,
+        "price_guidance": guidance,
     }
 
 

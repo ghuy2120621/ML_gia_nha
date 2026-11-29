@@ -38,7 +38,6 @@
   const resultContent = document.getElementById("result-content");
   const resultShort = document.getElementById("result-short");
   const resultExact = document.getElementById("result-exact");
-  const resultPeriod = document.getElementById("result-period");
   const resultLocation = document.getElementById("result-location");
   const SVG_NS = "http://www.w3.org/2000/svg";
 
@@ -88,13 +87,55 @@
   function showPrediction(data) {
     resultEmpty.hidden = true;
     resultError.hidden = true;
-    resultPeriod.textContent = `Năm ước tính ${data.estimate_year} · mốc tham chiếu ${data.reference_period}`;
     const location = data.location || {};
     const locationText = [location.ward_name, location.district_name, location.province_name].filter(Boolean).join(", ");
     resultLocation.textContent = `Khu vực căn nhà: ${locationText || "Chưa chọn địa phương"}`;
     resultShort.textContent = data.formatted_short;
     resultExact.textContent = data.formatted_exact;
+    renderPriceGuidance(data.price_guidance || {});
     resultContent.hidden = false;
+  }
+
+  function renderPriceGuidance(guidance) {
+    const reference = document.getElementById("local-reference");
+    const suggestions = document.getElementById("similar-areas");
+    const empty = document.getElementById("similar-empty");
+    reference.replaceChildren();
+    suggestions.replaceChildren();
+
+    if (guidance.reference) {
+      const item = guidance.reference;
+      const delta = Number(item.difference_pct);
+      const title = document.createElement("strong");
+      title.textContent = `${delta < 0 ? "Thấp hơn" : "Cao hơn"} trung vị khu vực ${Math.abs(delta).toFixed(1)}% theo giá/m²`;
+      const detail = document.createElement("span");
+      detail.textContent =
+        `Trung vị ${formatMoney(item.median_price_per_m2_vnd, true)} · ${formatCount(item.rows)} tin · ${item.scope} · ${item.area_band}`;
+      reference.append(title, detail);
+    } else {
+      const detail = document.createElement("span");
+      detail.textContent = `Chưa đủ ${guidance.area_band || "các tin cùng diện tích"} để tạo mức tham chiếu đáng tin cậy.`;
+      reference.appendChild(detail);
+    }
+
+    document.getElementById("similar-scope").textContent = guidance.similar_areas?.length
+      ? `${guidance.suggestion_type === "lower_price" ? "Khu vực giá thấp hơn" : "Khu vực có mức giá gần dự đoán nhất"} · ${guidance.similar_scope}`
+      : (guidance.similar_scope || "");
+    empty.hidden = similarAreas.length > 0;
+    empty.textContent = "Chưa có đủ tin ở khu vực tương tự để gợi ý thêm.";
+    guidance.similar_areas.forEach((item) => {
+      const card = document.createElement("article");
+      card.className = "suggestion-card";
+      const name = document.createElement("strong");
+      name.textContent = item.name;
+      const price = document.createElement("span");
+      price.textContent = `${formatMoney(item.median_price_per_m2_vnd, true)} /m²`;
+      const count = document.createElement("small");
+      const delta = Number(item.difference_pct);
+      count.textContent = `${formatCount(item.rows)} tin · ${delta < 0 ? "thấp hơn" : "cao hơn"} dự đoán ${Math.abs(delta).toFixed(1)}%`;
+      card.append(name, price, count);
+      suggestions.appendChild(card);
+    });
   }
 
   function formatCount(value) {

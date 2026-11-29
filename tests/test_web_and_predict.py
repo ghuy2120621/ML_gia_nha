@@ -117,6 +117,8 @@ class WebHandlerTest(unittest.TestCase):
         self.assertIn("Dự đoán giá niêm yết nhà ở Việt Nam", body.decode("utf-8"))
         self.assertIn("Năm ước tính", body.decode("utf-8"))
         self.assertNotIn("Ngày đăng tin", body.decode("utf-8"))
+        self.assertNotIn("Mốc tham chiếu", body.decode("utf-8"))
+        self.assertNotIn("Kết quả phụ thuộc vào dữ liệu đầu vào", body.decode("utf-8"))
 
         status_css, headers_css, _ = _invoke_handler("GET", "/styles.css", self.service)
         self.assertEqual(status_css, HTTPStatus.OK)
@@ -154,8 +156,9 @@ class WebHandlerTest(unittest.TestCase):
         self.assertGreater(res["predicted_listing_price_vnd"], 0)
         self.assertTrue(res["formatted_short"].endswith("VND"))
         self.assertEqual(res["estimate_year"], 2026)
-        self.assertEqual(res["reference_period"], "03/2026")
         self.assertEqual(res["location"]["province_name"], "Hồ Chí Minh")
+        self.assertEqual(res["price_guidance"]["reference"]["area_band"], "80–<100 m²")
+        self.assertGreater(res["price_guidance"]["reference"]["rows"], 30)
 
         minimal = json.dumps({
             "area": 60,

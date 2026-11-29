@@ -12,7 +12,7 @@ Bạn đang tiếp quản dự án trong repository này. Hãy đọc `AI_HANDOF
 - Kết quả test trong `reports/10_final_test.md` chỉ áp dụng cho artifact alpha=0,001/200 vòng; không gán kết quả này cho bất kỳ cấu hình mới nào.
 - Ứng viên CV/validation tốt hơn hiện có alpha=1e-5/1.000 vòng, nhưng relative step vẫn cao hơn tolerance, tiếp tục cải thiện ở biên 1.000 vòng, và chưa có holdout độc lập. Artifact/CLI chưa đổi.
 - Không commit thư mục `data/`, dữ liệu Parquet, dự đoán từng tin hoặc thông tin nhạy cảm. `.gitignore` đã chặn dữ liệu và predictions row-level.
-- CLI và web local đã có với ba trang: tổng quan thị trường, dự đoán, đánh giá validation/CV. Form cố định năm 2026 với mốc tham chiếu 2026-03-30; không gọi kết quả là dự báo trung bình cả năm.
+- CLI và web local đã có với ba trang: tổng quan thị trường, dự đoán, đánh giá validation/CV. Form dự đoán giá dùng mốc nội bộ 2026-03-30, ẩn phần ghi chú mốc dữ liệu, rồi so sánh với thống kê train+validation theo địa phương/nhóm diện tích. Chỉ đưa ra gợi ý nếu nhóm có ít nhất 30 tin; không suy diễn chất lượng nhà.
 - Dashboard chỉ dùng train + validation và các metric/prediction validation đã lưu. Không đọc, vẽ hoặc tính lại test cũ; `src/build_dashboard_data.py` tuyệt đối không mở `test.parquet`.
 - Không thêm Docker nếu chưa có nhu cầu triển khai cụ thể.
 - Trước khi thay artifact bằng ứng viên mới, cần có dữ liệu thời gian mới và holdout tương lai được định nghĩa trước; không tái sử dụng test cũ.
@@ -87,7 +87,7 @@ MAPE rất cao do giá rất nhỏ trong test; metric giá gốc nhạy với ou
 - `src/predict_house.py`: CLI dự đoán từ JSON và helper dùng chung.
 - `src/web_app.py`, `src/web/`: ba trang web local; form không yêu cầu ngày đăng, backend tự gán mốc 2026-03-30.
 - `src/build_dashboard_data.py`: tạo số liệu tổng hợp từ train/validation và các báo cáo validation; JSON đầu ra không chứa row-level data.
-- `src/web/dashboard_data.json`: market summary train+validation, error by province và actual-vs-predicted theo nhóm giá.
+- `src/web/dashboard_data.json`: market summary train+validation, nhóm diện tích để so sánh giá, error by province và actual-vs-predicted theo nhóm giá.
 - `examples/house_input.json`: input mẫu.
 - `reports/01_eda.md`–`reports/16_*.md`: EDA, quy trình, thử nghiệm, test và sweep mới.
 - `reports/final_project_report.md`: báo cáo tổng hợp; `PROJECT_PLAN.md`: trạng thái/kế hoạch solo.

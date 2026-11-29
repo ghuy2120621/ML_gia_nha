@@ -80,7 +80,6 @@ body {
   letter-spacing: -0.025em;
 }
 
-.data-period,
 .chart-note {
   color: var(--text-muted);
   font-size: 0.8125rem;
@@ -575,12 +574,6 @@ select[aria-invalid="true"] {
   color: var(--text-primary);
 }
 
-.result-period {
-  margin: 0.25rem 0 0;
-  font-size: 0.875rem;
-  color: var(--text-muted);
-}
-
 .result-location {
   margin: 0.4rem 0 0;
   color: var(--text-secondary);
@@ -594,11 +587,65 @@ select[aria-invalid="true"] {
   color: var(--text-muted);
 }
 
-.disclaimer {
-  margin: 0;
-  font-size: 0.84375rem;
+.price-guidance {
+  margin-top: 1.4rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--border);
+}
+
+.price-guidance h3 {
+  margin: 0 0 0.75rem;
+  font-size: 1rem;
+}
+
+.local-reference {
+  display: grid;
+  gap: 0.35rem;
+  padding: 0.9rem 1rem;
+  background: var(--bg-subtle);
+  border-radius: var(--radius-sm);
+}
+
+.local-reference strong {
+  color: var(--accent);
+  font-size: 0.94rem;
+}
+
+.local-reference span {
   color: var(--text-secondary);
-  line-height: 1.55;
+  font-size: 0.82rem;
+}
+
+.suggestion-list {
+  display: grid;
+  gap: 0.55rem;
+  margin-top: 0.7rem;
+}
+
+.suggestion-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.2rem 0.75rem;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.suggestion-card strong {
+  color: var(--text-primary);
+  font-size: 0.88rem;
+}
+
+.suggestion-card span {
+  color: var(--accent);
+  font-size: 0.86rem;
+  font-weight: 650;
+  text-align: right;
+}
+
+.suggestion-card small {
+  grid-column: 1 / -1;
+  color: var(--text-muted);
+  font-size: 0.77rem;
 }
 
 .alert {
@@ -668,12 +715,6 @@ select[aria-invalid="true"] {
   .brand-row {
     align-items: flex-start;
     gap: 0.5rem;
-  }
-
-  .data-period {
-    padding-top: 0.4rem;
-    white-space: normal;
-    text-align: right;
   }
 
   .page-nav {

@@ -14,7 +14,6 @@
           <p class="eyebrow">MÔ HÌNH LASSO · TÀI SẢN NHÀ RIÊNG</p>
           <h1>Nhà Việt Nam</h1>
         </div>
-        <span class="data-period">Dữ liệu 06/2025 — 03/2026</span>
       </div>
       <nav class="page-nav" aria-label="Điều hướng chính">
         <button class="nav-button active" type="button" data-page-target="market">Tổng quan thị trường</button>
@@ -118,7 +117,6 @@
               <div class="field">
                 <label for="estimate_year">Năm ước tính</label>
                 <input id="estimate_year" name="estimate_year" type="text" value="2026" readonly>
-                <p class="field-hint">Mốc tham chiếu của mô hình: 03/2026.</p>
               </div>
             </div>
           </fieldset>
@@ -321,18 +319,17 @@
 
         <div id="result-content" class="result-content" hidden>
           <p class="result-label">Giá niêm yết ước tính</p>
-          <p id="result-period" class="result-period">Năm ước tính 2026 · mốc tham chiếu 03/2026</p>
-          <p id="result-location" class="result-location"></p>
           <p id="result-short" class="result-value"></p>
           <p id="result-exact" class="result-exact"></p>
+          <p id="result-location" class="result-location"></p>
 
-          <hr class="section-divider">
-
-          <p class="disclaimer">
-            Kết quả phụ thuộc vào dữ liệu đầu vào bạn cung cấp và chỉ mang tính tham khảo cho loại tài sản
-            <strong>Nhà</strong>. Đây là giá niêm yết ước tính theo dữ liệu tin đăng, không phải giá giao dịch đã chốt
-            hay định giá chính thức. Mốc tham chiếu 03/2026 không đại diện cho mặt bằng giá cuối năm.
-          </p>
+          <section class="price-guidance" aria-labelledby="guidance-heading">
+            <h3 id="guidance-heading">So sánh với tin tương tự</h3>
+            <div id="local-reference" class="local-reference"></div>
+            <p id="similar-scope" class="field-hint"></p>
+            <div id="similar-areas" class="suggestion-list"></div>
+            <p id="similar-empty" class="field-hint" hidden></p>
+          </section>
         </div>
       </aside>
       </section>

@@ -85,7 +85,7 @@ Hoặc gọi trực tiếp từ `.venv` và tùy chọn cổng:
 .venv\Scripts\python.exe -m src.web_app --port 8000
 ```
 
-Sau đó mở trình duyệt tại `http://127.0.0.1:8000`. Giao diện có ba trang: tổng quan giá niêm yết theo địa phương, form dự đoán một căn nhà, và đánh giá mô hình trên validation/CV. Năm ước tính cố định là 2026; backend dùng mốc nội bộ `2026-03-30` để tạo đặc trưng thời gian. Kết quả hiển thị khu vực đã nhập. Đây là ước tính theo mốc dữ liệu 03/2026, không phải dự báo trung bình cả năm hay mặt bằng giá cuối năm 2026.
+Sau đó mở trình duyệt tại `http://127.0.0.1:8000`. Giao diện có ba trang: tổng quan giá niêm yết theo địa phương, form dự đoán một căn nhà, và đánh giá mô hình trên validation/CV. Năm ước tính cố định là 2026; backend dùng mốc nội bộ `2026-03-30` để tạo đặc trưng thời gian. Kết quả hiển thị khu vực đã nhập, so sánh giá/m² với trung vị tin cùng khoảng diện tích và gợi ý tối đa ba quận/huyện cùng tỉnh có mức giá/m² gần với dự đoán. Thống kê so sánh lấy từ train + validation, yêu cầu tối thiểu 30 tin cho mỗi nhóm; thiếu mẫu thì giao diện không đưa gợi ý.
 
 Tổng quan thị trường lấy dữ liệu từ train + validation (2025-06-01 đến 2026-02-08), chỉ gồm tin `Nhà` có giá hợp lệ; bảng so sánh hiển thị trung vị giá niêm yết và trung vị giá/m² theo địa phương. Trang đánh giá dùng metric validation/CV và dự đoán Lasso đã lưu để tổng hợp theo nhóm giá và tỉnh/thành. Dashboard không đọc hoặc chấm lại tập test. `src/web/dashboard_data.json` chỉ chứa số liệu tổng hợp, không có bản ghi từng tin.
 
