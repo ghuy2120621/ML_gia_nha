@@ -319,12 +319,12 @@ def main() -> None:
     args = parser.parse_args()
 
     server = create_server(host=args.host, port=args.port, artifact_path=args.artifact)
-    print(f"Đang chạy giao diện dự đoán tại http://{args.host}:{server.server_address[1]}")
-    print("Nhấn Ctrl+C để dừng máy chủ.")
+    print(f"Serving prediction app at http://{args.host}:{server.server_address[1]}")
+    print("Press Ctrl+C to stop the server.")
     try:
         server.serve_forever()
     except KeyboardInterrupt:
-        print("\nĐã dừng máy chủ.")
+        print("\nServer stopped.")
     finally:
         server.server_close()
 

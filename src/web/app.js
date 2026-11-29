@@ -100,6 +100,7 @@
     const reference = document.getElementById("local-reference");
     const suggestions = document.getElementById("similar-areas");
     const empty = document.getElementById("similar-empty");
+    const similarAreas = Array.isArray(guidance.similar_areas) ? guidance.similar_areas : [];
     reference.replaceChildren();
     suggestions.replaceChildren();
 
@@ -118,12 +119,12 @@
       reference.appendChild(detail);
     }
 
-    document.getElementById("similar-scope").textContent = guidance.similar_areas?.length
+    document.getElementById("similar-scope").textContent = similarAreas.length
       ? `${guidance.suggestion_type === "lower_price" ? "Khu vực giá thấp hơn" : "Khu vực có mức giá gần dự đoán nhất"} · ${guidance.similar_scope}`
       : (guidance.similar_scope || "");
     empty.hidden = similarAreas.length > 0;
     empty.textContent = "Chưa có đủ tin ở khu vực tương tự để gợi ý thêm.";
-    guidance.similar_areas.forEach((item) => {
+    similarAreas.forEach((item) => {
       const card = document.createElement("article");
       card.className = "suggestion-card";
       const name = document.createElement("strong");
