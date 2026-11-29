@@ -44,6 +44,7 @@ STATIC_ROUTES: dict[str, tuple[str, str]] = {
     "/index.html": ("index.html", "text/html; charset=utf-8"),
     "/styles.css": ("styles.css", "text/css; charset=utf-8"),
     "/app.js": ("app.js", "application/javascript; charset=utf-8"),
+    "/dashboard_data.json": ("dashboard_data.json", "application/json; charset=utf-8"),
 }
 
 
@@ -200,6 +201,10 @@ def handle_predict_request(raw: Any, service: ModelService) -> tuple[int, dict[s
         "ok": True,
         "predicted_listing_price_vnd": round(price_vnd),
         **summary,
+        "location": {
+            key: payload.get(key)
+            for key in ("province_name", "district_name", "ward_name")
+        },
         "estimate_year": ESTIMATE_YEAR,
         "reference_period": REFERENCE_PERIOD_LABEL,
         "training_range": TRAIN_DATE_RANGE_LABEL,

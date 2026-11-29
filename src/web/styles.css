@@ -35,7 +35,7 @@ body {
   margin: 0;
   background-color: var(--bg-page);
   color: var(--text-primary);
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-family: system-ui, -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
   line-height: 1.5;
 }
 
@@ -52,14 +52,101 @@ body {
 }
 
 .page-shell {
-  max-width: 1080px;
+  max-width: 1440px;
   margin: 0 auto;
-  padding: 2rem 1.25rem 3.5rem;
+  padding: 1.25rem 1.75rem 3.5rem;
 }
 
 .page-header {
-  max-width: 720px;
-  margin-bottom: 1.75rem;
+  margin-bottom: 2rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.brand-row,
+.page-nav,
+.panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand-row {
+  padding: 0.5rem 0 1.25rem;
+}
+
+.brand-row h1 {
+  margin: 0;
+  font-size: 1.5rem;
+  letter-spacing: -0.025em;
+}
+
+.data-period,
+.chart-note {
+  color: var(--text-muted);
+  font-size: 0.8125rem;
+  white-space: nowrap;
+}
+
+.page-nav {
+  justify-content: flex-start;
+  gap: 0.4rem;
+}
+
+.nav-button {
+  padding: 0.75rem 0.9rem;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  color: var(--text-secondary);
+  background: transparent;
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.nav-button:hover,
+.nav-button.active {
+  color: var(--accent);
+}
+
+.nav-button.active {
+  border-bottom-color: var(--accent);
+  font-weight: 650;
+}
+
+.main-content {
+  min-width: 0;
+}
+
+.app-page[hidden] {
+  display: none;
+}
+
+.app-page {
+  animation: page-in 160ms ease-out;
+}
+
+@keyframes page-in {
+  from { opacity: 0.75; transform: translateY(3px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.page-intro {
+  margin-bottom: 1.4rem;
+}
+
+.page-intro h2 {
+  margin: 0 0 0.35rem;
+  font-size: clamp(1.5rem, 2.3vw, 2rem);
+  letter-spacing: -0.025em;
+}
+
+.page-intro .eyebrow,
+.panel-heading .eyebrow {
+  margin-bottom: 0.3rem;
+}
+
+.page-intro .subtitle {
+  max-width: 760px;
 }
 
 .eyebrow {
@@ -90,6 +177,192 @@ body {
   grid-template-columns: minmax(0, 1.55fr) minmax(290px, 1fr);
   gap: 1.5rem;
   align-items: start;
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.15rem;
+}
+
+.evaluation-summary {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.summary-card {
+  min-width: 0;
+  padding: 1.1rem 1.2rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.summary-card p,
+.summary-card span {
+  display: block;
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.82rem;
+}
+
+.summary-card strong {
+  display: block;
+  margin: 0.45rem 0 0.25rem;
+  color: var(--text-primary);
+  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+
+.summary-highlight {
+  background: #edf3ec;
+  border-color: #dbe7d9;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+.market-grid {
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+}
+
+.evaluation-grid {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  margin-top: 1rem;
+}
+
+.chart-panel,
+.table-panel,
+.evaluation-chart-panel {
+  min-width: 0;
+  margin-bottom: 1rem;
+}
+
+.panel-heading {
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+.panel-heading h3 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.panel-note,
+.source-note {
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  line-height: 1.55;
+}
+
+.panel-note {
+  margin: 0.55rem 0 0.8rem;
+}
+
+.source-note {
+  margin: 0.85rem 0 0;
+}
+
+.chart {
+  display: block;
+  width: 100%;
+  min-height: 240px;
+  overflow: visible;
+}
+
+.actual-chart {
+  min-height: 360px;
+}
+
+.chart-label,
+.chart-value,
+.chart-axis-label {
+  fill: var(--text-secondary);
+  font-family: inherit;
+  font-size: 12px;
+}
+
+.chart-value {
+  font-variant-numeric: tabular-nums;
+}
+
+.chart-bar {
+  fill: var(--accent);
+}
+
+.chart-reference {
+  stroke: #a9b4ad;
+  stroke-dasharray: 5 5;
+  stroke-width: 1.5;
+}
+
+.chart-axis {
+  stroke: #c8ccc8;
+  stroke-width: 1;
+}
+
+.chart-dot {
+  fill: var(--accent);
+  stroke: white;
+  stroke-width: 1.5;
+  opacity: 0.85;
+}
+
+.table-scroll {
+  max-height: 540px;
+  overflow: auto;
+  margin-top: 0.8rem;
+}
+
+.compact-table {
+  max-height: 260px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+  white-space: nowrap;
+}
+
+th,
+td {
+  padding: 0.58rem 0.65rem;
+  border-bottom: 1px solid var(--border);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+th:first-child,
+td:first-child {
+  text-align: left;
+}
+
+th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  color: var(--text-muted);
+  background: var(--bg-surface);
+  font-weight: 600;
+}
+
+tbody tr:hover {
+  background: var(--bg-subtle);
+}
+
+tr.selected-model {
+  background: #edf3ec;
+  font-weight: 650;
+}
+
+.evaluation-chart-panel {
+  margin-top: 1rem;
 }
 
 .panel {
@@ -308,6 +581,12 @@ select[aria-invalid="true"] {
   color: var(--text-muted);
 }
 
+.result-location {
+  margin: 0.4rem 0 0;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
 .result-exact {
   margin: 0;
   font-size: 0.9375rem;
@@ -349,6 +628,17 @@ select[aria-invalid="true"] {
 }
 
 @media (max-width: 860px) {
+  .summary-grid,
+  .evaluation-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dashboard-grid,
+  .market-grid,
+  .evaluation-grid {
+    grid-template-columns: 1fr;
+  }
+
   .workspace-grid {
     grid-template-columns: 1fr;
   }
@@ -371,7 +661,54 @@ select[aria-invalid="true"] {
     grid-template-columns: 1fr;
   }
 
+  .page-shell {
+    padding: 0.85rem 0.8rem 2rem;
+  }
+
+  .brand-row {
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .data-period {
+    padding-top: 0.4rem;
+    white-space: normal;
+    text-align: right;
+  }
+
+  .page-nav {
+    gap: 0;
+    justify-content: space-between;
+  }
+
+  .nav-button {
+    padding: 0.7rem 0.35rem;
+    font-size: 0.75rem;
+  }
+
+  .summary-grid,
+  .evaluation-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .chart-label,
+  .chart-value {
+    font-size: 10px;
+  }
+
+  .chart-panel,
+  .table-panel,
+  .evaluation-chart-panel {
+    padding: 1rem;
+  }
+
   .form-actions .btn {
     width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-page {
+    animation: none;
   }
 }

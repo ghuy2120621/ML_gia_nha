@@ -9,17 +9,84 @@
 <body>
   <div class="page-shell">
     <header class="page-header">
-      <p class="eyebrow">Mô hình Lasso · Tài sản loại Nhà</p>
-      <h1>Dự đoán giá niêm yết nhà ở Việt Nam</h1>
-      <p class="subtitle">
-        Nhập diện tích và các đặc điểm căn nhà bạn biết để ước tính giá niêm yết năm 2026 (VND)
-        từ mô hình Machine Learning đã huấn luyện trong dự án. Mốc tham chiếu là 03/2026.
-      </p>
+      <div class="brand-row">
+        <div>
+          <p class="eyebrow">MÔ HÌNH LASSO · TÀI SẢN NHÀ RIÊNG</p>
+          <h1>Nhà Việt Nam</h1>
+        </div>
+        <span class="data-period">Dữ liệu 06/2025 — 03/2026</span>
+      </div>
+      <nav class="page-nav" aria-label="Điều hướng chính">
+        <button class="nav-button active" type="button" data-page-target="market">Tổng quan thị trường</button>
+        <button class="nav-button" type="button" data-page-target="predict">Dự đoán giá</button>
+        <button class="nav-button" type="button" data-page-target="evaluation">Đánh giá mô hình</button>
+      </nav>
     </header>
 
     <div id="model-banner" class="alert alert-error" role="alert" hidden></div>
 
-    <main class="workspace-grid">
+    <main class="main-content">
+      <section id="page-market" class="app-page" aria-labelledby="market-heading">
+        <div class="page-intro">
+          <p class="eyebrow">TỔNG QUAN</p>
+          <h2 id="market-heading">Giá niêm yết theo địa phương</h2>
+          <p class="subtitle">So sánh trung vị giá đăng bán của nhà riêng trong dữ liệu dự án.</p>
+        </div>
+        <div id="market-error" class="alert alert-error" role="alert" hidden></div>
+        <div class="summary-grid">
+          <article class="summary-card"><p>Tin nhà có giá hợp lệ</p><strong id="market-total">—</strong><span id="market-period">—</span></article>
+          <article class="summary-card"><p>Địa phương có dữ liệu</p><strong id="market-province-count">—</strong><span>Tỉnh/thành</span></article>
+          <article class="summary-card summary-highlight"><p>Trung vị giá niêm yết cao nhất</p><strong id="market-highest-price">—</strong><span id="market-highest-name">—</span></article>
+        </div>
+        <div class="dashboard-grid market-grid">
+          <section class="panel chart-panel" aria-labelledby="city-chart-heading">
+            <div class="panel-heading"><div><p class="eyebrow">SO SÁNH ĐỊA PHƯƠNG</p><h3 id="city-chart-heading">Trung vị giá niêm yết / m²</h3></div><span class="chart-note">Top 10</span></div>
+            <p class="panel-note">Trung vị giảm ảnh hưởng của một số tin có giá cực lớn.</p>
+            <svg id="market-chart" class="chart" role="img" aria-label="Biểu đồ trung vị giá niêm yết theo mét vuông của mười địa phương"></svg>
+          </section>
+          <section class="panel table-panel" aria-labelledby="market-table-heading">
+            <div class="panel-heading"><div><p class="eyebrow">BẢNG CHI TIẾT</p><h3 id="market-table-heading">Các tỉnh/thành</h3></div></div>
+            <div class="table-scroll"><table><thead><tr><th>Địa phương</th><th>Số tin</th><th>Trung vị giá</th><th>Trung vị / m²</th></tr></thead><tbody id="market-table-body"></tbody></table></div>
+          </section>
+        </div>
+        <p id="market-source" class="source-note"></p>
+      </section>
+
+      <section id="page-evaluation" class="app-page" aria-labelledby="evaluation-heading" hidden>
+        <div class="page-intro">
+          <p class="eyebrow">KIỂM ĐỊNH</p>
+          <h2 id="evaluation-heading">Đánh giá mô hình</h2>
+          <p class="subtitle">Chỉ hiển thị validation và time-series CV; tập test cũ không được mở lại.</p>
+        </div>
+        <div id="evaluation-error" class="alert alert-error" role="alert" hidden></div>
+        <div class="summary-grid evaluation-summary">
+          <article class="summary-card"><p>Validation RMSE · log</p><strong id="eval-rmse">—</strong><span id="eval-model">Lasso</span></article>
+          <article class="summary-card"><p>Validation MAE · log</p><strong id="eval-mae">—</strong><span>Thấp hơn là tốt hơn</span></article>
+          <article class="summary-card"><p>Validation R² · log</p><strong id="eval-r2">—</strong><span id="eval-validation-period">—</span></article>
+          <article class="summary-card"><p>CV RMSE · log</p><strong id="eval-cv-rmse">—</strong><span>Trung bình ± độ lệch chuẩn</span></article>
+        </div>
+        <section class="panel evaluation-chart-panel" aria-labelledby="actual-predicted-heading">
+          <div class="panel-heading"><div><p class="eyebrow">LASSO · VALIDATION</p><h3 id="actual-predicted-heading">Giá thực tế và giá dự đoán</h3></div><span class="chart-note">10 nhóm theo giá thực</span></div>
+          <p class="panel-note">Mỗi điểm là trung vị của một nhóm giá; đường chéo là trường hợp dự đoán khớp với giá thực.</p>
+          <svg id="actual-predicted-chart" class="chart actual-chart" role="img" aria-label="So sánh trung vị giá thực tế và dự đoán theo mười nhóm giá"></svg>
+          <div class="table-scroll compact-table"><table><thead><tr><th>Nhóm giá thực</th><th>Số tin</th><th>Trung vị thực tế</th><th>Trung vị dự đoán</th></tr></thead><tbody id="actual-predicted-body"></tbody></table></div>
+        </section>
+        <div class="dashboard-grid evaluation-grid">
+          <section class="panel table-panel" aria-labelledby="region-error-heading">
+            <div class="panel-heading"><div><p class="eyebrow">VALIDATION</p><h3 id="region-error-heading">Sai số theo tỉnh/thành</h3></div></div>
+            <p class="panel-note">Xếp theo MAE log; số tin giúp đặt sai số vào đúng ngữ cảnh.</p>
+            <div class="table-scroll"><table><thead><tr><th>Địa phương</th><th>Số tin</th><th>MAE log</th><th>MAE VND</th></tr></thead><tbody id="region-error-body"></tbody></table></div>
+          </section>
+          <section class="panel table-panel" aria-labelledby="model-compare-heading">
+            <div class="panel-heading"><div><p class="eyebrow">VALIDATION + CV</p><h3 id="model-compare-heading">So sánh mô hình</h3></div></div>
+            <p class="panel-note">Sai số trên thang log ở validation và trung bình ± độ lệch chuẩn của 5 fold.</p>
+            <div class="table-scroll"><table><thead><tr><th>Mô hình</th><th>RMSE val · log</th><th>MAE val · log</th><th>R² val · log</th><th>MAPE val</th><th>RMSE CV · log</th><th>MAE CV · log</th><th>Điểm</th></tr></thead><tbody id="model-compare-body"></tbody></table></div>
+          </section>
+        </div>
+        <p id="evaluation-source" class="source-note"></p>
+      </section>
+
+      <section id="page-predict" class="app-page workspace-grid" aria-label="Dự đoán giá nhà" hidden>
       <section class="panel form-panel" aria-labelledby="form-heading">
         <h2 id="form-heading" class="sr-only">Biểu mẫu nhập thông tin căn nhà</h2>
 
@@ -255,6 +322,7 @@
         <div id="result-content" class="result-content" hidden>
           <p class="result-label">Giá niêm yết ước tính</p>
           <p id="result-period" class="result-period">Năm ước tính 2026 · mốc tham chiếu 03/2026</p>
+          <p id="result-location" class="result-location"></p>
           <p id="result-short" class="result-value"></p>
           <p id="result-exact" class="result-exact"></p>
 
@@ -267,6 +335,7 @@
           </p>
         </div>
       </aside>
+      </section>
     </main>
   </div>
 

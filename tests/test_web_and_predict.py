@@ -126,6 +126,15 @@ class WebHandlerTest(unittest.TestCase):
         self.assertEqual(status_js, HTTPStatus.OK)
         self.assertIn("javascript", headers_js.get("content-type", ""))
 
+        status_dashboard, _, dashboard_body = _invoke_handler(
+            "GET", "/dashboard_data.json", self.service
+        )
+        self.assertEqual(status_dashboard, HTTPStatus.OK)
+        dashboard = json.loads(dashboard_body.decode("utf-8"))
+        self.assertFalse(dashboard["test_used"])
+        self.assertEqual(len(dashboard["market"]["by_province"]), 63)
+        self.assertEqual(len(dashboard["evaluation"]["model_metrics"]), 6)
+
         status_meta, _, meta_body = _invoke_handler("GET", "/api/metadata", self.service)
         self.assertEqual(status_meta, HTTPStatus.OK)
         meta = json.loads(meta_body.decode("utf-8"))
@@ -146,6 +155,7 @@ class WebHandlerTest(unittest.TestCase):
         self.assertTrue(res["formatted_short"].endswith("VND"))
         self.assertEqual(res["estimate_year"], 2026)
         self.assertEqual(res["reference_period"], "03/2026")
+        self.assertEqual(res["location"]["province_name"], "Hồ Chí Minh")
 
         minimal = json.dumps({
             "area": 60,

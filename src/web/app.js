@@ -39,6 +39,8 @@
   const resultShort = document.getElementById("result-short");
   const resultExact = document.getElementById("result-exact");
   const resultPeriod = document.getElementById("result-period");
+  const resultLocation = document.getElementById("result-location");
+  const SVG_NS = "http://www.w3.org/2000/svg";
 
   let isSubmitting = false;
   let modelAvailable = true;
@@ -87,9 +89,186 @@
     resultEmpty.hidden = true;
     resultError.hidden = true;
     resultPeriod.textContent = `Năm ước tính ${data.estimate_year} · mốc tham chiếu ${data.reference_period}`;
+    const location = data.location || {};
+    const locationText = [location.ward_name, location.district_name, location.province_name].filter(Boolean).join(", ");
+    resultLocation.textContent = `Khu vực căn nhà: ${locationText || "Chưa chọn địa phương"}`;
     resultShort.textContent = data.formatted_short;
     resultExact.textContent = data.formatted_exact;
     resultContent.hidden = false;
+  }
+
+  function formatCount(value) {
+    return Number(value).toLocaleString("vi-VN");
+  }
+
+  function formatMoney(value, perM2 = false) {
+    if (value == null || !Number.isFinite(Number(value))) return "Chưa đủ dữ liệu";
+    const amount = Number(value);
+    if (perM2) return `${(amount / 1_000_000).toLocaleString("vi-VN", { maximumFractionDigits: 1 })} triệu/m²`;
+    if (amount >= 1_000_000_000) return `${(amount / 1_000_000_000).toLocaleString("vi-VN", { maximumFractionDigits: 2 })} tỷ`;
+    if (amount >= 1_000_000) return `${(amount / 1_000_000).toLocaleString("vi-VN", { maximumFractionDigits: 1 })} triệu`;
+    return `${Math.round(amount).toLocaleString("vi-VN")} VND`;
+  }
+
+  function svgElement(tag, attrs = {}, value = "") {
+    const node = document.createElementNS(SVG_NS, tag);
+    Object.entries(attrs).forEach(([key, attrValue]) => node.setAttribute(key, attrValue));
+    if (value) node.textContent = value;
+    return node;
+  }
+
+  function renderMarket(data) {
+    const market = data.market;
+    document.getElementById("market-total").textContent = formatCount(market.total_listings);
+    document.getElementById("market-period").textContent = market.period;
+    document.getElementById("market-province-count").textContent = formatCount(market.province_count);
+    document.getElementById("market-highest-price").textContent = formatMoney(market.highest_median.median_listing_price_vnd);
+    document.getElementById("market-highest-name").textContent =
+      `${market.highest_median.name} · ${formatCount(market.highest_median.listing_count)} tin`;
+
+    const chart = document.getElementById("market-chart");
+    chart.setAttribute("viewBox", "0 0 760 460");
+    chart.replaceChildren();
+    const top = market.by_province.filter((row) => row.median_price_per_m2_vnd != null).slice(0, 10);
+    const max = Math.max(...top.map((row) => Number(row.median_price_per_m2_vnd)), 1);
+    top.forEach((row, index) => {
+      const y = 24 + index * 43;
+      chart.append(
+        svgElement("text", { x: 0, y: y + 17, class: "chart-label" }, row.name),
+        svgElement("rect", { x: 190, y, width: Math.max(2, 385 * row.median_price_per_m2_vnd / max), height: 25, rx: 3, class: "chart-bar" }),
+        svgElement("text", { x: 590, y: y + 17, class: "chart-value" }, formatMoney(row.median_price_per_m2_vnd, true))
+      );
+    });
+
+    const body = document.getElementById("market-table-body");
+    body.replaceChildren();
+    market.by_province.forEach((row) => {
+      const tr = document.createElement("tr");
+      [row.name, formatCount(row.listing_count), formatMoney(row.median_listing_price_vnd), formatMoney(row.median_price_per_m2_vnd, true)]
+        .forEach((value) => {
+          const td = document.createElement("td");
+          td.textContent = value;
+          tr.appendChild(td);
+        });
+      body.appendChild(tr);
+    });
+    document.getElementById("market-source").textContent =
+      `Nguồn: ${data.source}. ${market.scope} Giai đoạn: ${market.period}. Giá là giá niêm yết, không phải giá giao dịch.`;
+  }
+
+  function renderActualPredicted(points) {
+    const chart = document.getElementById("actual-predicted-chart");
+    chart.setAttribute("viewBox", "0 0 760 440");
+    chart.replaceChildren();
+    const values = points.flatMap((point) => [Number(point.actual_median_vnd), Number(point.predicted_median_vnd)]).filter((n) => n > 0);
+    const min = Math.log10(Math.min(...values));
+    const max = Math.log10(Math.max(...values));
+    const left = 84, right = 720, top = 30, bottom = 365;
+    const scaleX = (value) => left + (Math.log10(value) - min) / (max - min || 1) * (right - left);
+    const scaleY = (value) => bottom - (Math.log10(value) - min) / (max - min || 1) * (bottom - top);
+    chart.append(
+      svgElement("line", { x1: left, y1: bottom, x2: right, y2: top, class: "chart-reference" }),
+      svgElement("line", { x1: left, y1: top, x2: left, y2: bottom, class: "chart-axis" }),
+      svgElement("line", { x1: left, y1: bottom, x2: right, y2: bottom, class: "chart-axis" }),
+      svgElement("text", { x: 345, y: 420, class: "chart-axis-label" }, "Trung vị giá thực tế · VND, thang log"),
+      svgElement("text", { x: 18, y: 225, transform: "rotate(-90 18 225)", class: "chart-axis-label" }, "Trung vị giá dự đoán · VND, thang log")
+    );
+    points.forEach((point, index) => {
+      const x = scaleX(Number(point.actual_median_vnd));
+      const y = scaleY(Number(point.predicted_median_vnd));
+      const dot = svgElement("circle", { cx: x, cy: y, r: 6, class: "chart-dot" });
+      dot.appendChild(svgElement("title", {}, `Nhóm ${index + 1}: thực ${formatMoney(point.actual_median_vnd)}, dự đoán ${formatMoney(point.predicted_median_vnd)}, ${formatCount(point.rows)} tin`));
+      chart.appendChild(dot);
+    });
+    const body = document.getElementById("actual-predicted-body");
+    body.replaceChildren();
+    points.forEach((point, index) => {
+      const tr = document.createElement("tr");
+      [`Nhóm ${index + 1}`, formatCount(point.rows), formatMoney(point.actual_median_vnd), formatMoney(point.predicted_median_vnd)]
+        .forEach((value) => {
+          const td = document.createElement("td");
+          td.textContent = value;
+          tr.appendChild(td);
+        });
+      body.appendChild(tr);
+    });
+  }
+
+  function renderEvaluation(data) {
+    const evaluation = data.evaluation;
+    const lasso = evaluation.model_metrics.find((model) => model.name === "TN1 Lasso");
+    document.getElementById("eval-rmse").textContent = lasso.val_rmse_log.toFixed(3);
+    document.getElementById("eval-mae").textContent = lasso.val_mae_log.toFixed(3);
+    document.getElementById("eval-r2").textContent = lasso.val_r2_log.toFixed(3);
+    document.getElementById("eval-cv-rmse").textContent =
+      `${lasso.cv_rmse_log_mean.toFixed(3)} ± ${lasso.cv_rmse_log_std.toFixed(3)}`;
+    document.getElementById("eval-model").textContent = `TN1 Lasso · ${formatCount(evaluation.rows)} tin`;
+    document.getElementById("eval-validation-period").textContent = evaluation.period;
+    renderActualPredicted(evaluation.actual_predicted_deciles);
+
+    const regions = document.getElementById("region-error-body");
+    regions.replaceChildren();
+    evaluation.mae_by_province.forEach((row) => {
+      const tr = document.createElement("tr");
+      [row.name, formatCount(row.rows), Number(row.mae_log).toFixed(3), formatMoney(row.mae_vnd)]
+        .forEach((value) => {
+          const td = document.createElement("td");
+          td.textContent = value;
+          tr.appendChild(td);
+        });
+      regions.appendChild(tr);
+    });
+
+    const models = document.getElementById("model-compare-body");
+    models.replaceChildren();
+    evaluation.model_metrics.forEach((row) => {
+      const tr = document.createElement("tr");
+      if (row.name === "TN1 Lasso") tr.className = "selected-model";
+      [row.name, row.val_rmse_log.toFixed(3), row.val_mae_log.toFixed(3), row.val_r2_log.toFixed(3),
+        `${row.val_mape_pct.toFixed(1)}%`,
+        `${row.cv_rmse_log_mean.toFixed(3)} ± ${row.cv_rmse_log_std.toFixed(3)}`,
+        `${row.cv_mae_log_mean.toFixed(3)} ± ${row.cv_mae_log_std.toFixed(3)}`,
+        row.weighted_score.toFixed(2)]
+        .forEach((value) => {
+          const td = document.createElement("td");
+          td.textContent = value;
+          tr.appendChild(td);
+        });
+      models.appendChild(tr);
+    });
+    document.getElementById("evaluation-source").textContent =
+      `Validation: ${evaluation.period}, ${formatCount(evaluation.rows)} tin. So sánh mô hình dựa trên validation và 5 fold CV; không sử dụng test.`;
+  }
+
+  function setupNavigation() {
+    const buttons = [...document.querySelectorAll("[data-page-target]")];
+    buttons.forEach((button) => button.addEventListener("click", () => {
+      const target = button.dataset.pageTarget;
+      buttons.forEach((item) => {
+        const active = item === button;
+        item.classList.toggle("active", active);
+        item.setAttribute("aria-current", active ? "page" : "false");
+      });
+      document.querySelectorAll(".app-page").forEach((page) => {
+        page.hidden = page.id !== `page-${target}`;
+      });
+    }));
+  }
+
+  async function loadDashboard() {
+    try {
+      const response = await fetch("/dashboard_data.json", { cache: "no-store" });
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const data = await response.json();
+      renderMarket(data);
+      renderEvaluation(data);
+    } catch (_err) {
+      ["market-error", "evaluation-error"].forEach((id) => {
+        const error = document.getElementById(id);
+        error.textContent = "Không tải được bảng tổng hợp dữ liệu. Hãy chạy lại bước tạo dashboard hoặc kiểm tra tệp dữ liệu tổng hợp.";
+        error.hidden = false;
+      });
+    }
   }
 
   function populateSelect(selectId, items) {
@@ -275,5 +454,7 @@
     document.getElementById("area").focus();
   });
 
+  setupNavigation();
   loadMetadata();
+  loadDashboard();
 })();

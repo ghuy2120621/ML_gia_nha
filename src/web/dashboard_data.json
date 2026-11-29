@@ -1,0 +1,888 @@
+{
+  "source": "tinixai/vietnam-real-estates",
+  "market": {
+    "total_listings": 1270311,
+    "province_count": 63,
+    "highest_median": {
+      "name": "Hà Nội",
+      "listing_count": 466777,
+      "median_listing_price_vnd": 12000000000.0,
+      "median_price_per_m2_vnd": 245454545.45454547
+    },
+    "period": "2025-06-01 – 2026-02-08",
+    "scope": "Train + validation; chỉ nhà riêng có giá dương và địa phương hợp lệ; không gồm test.",
+    "by_province": [
+      {
+        "name": "Hà Nội",
+        "listing_count": 466777,
+        "median_listing_price_vnd": 12000000000.0,
+        "median_price_per_m2_vnd": 245454545.45454547
+      },
+      {
+        "name": "Hồ Chí Minh",
+        "listing_count": 656722,
+        "median_listing_price_vnd": 8200000000.0,
+        "median_price_per_m2_vnd": 130232558.13953489
+      },
+      {
+        "name": "Đà Nẵng",
+        "listing_count": 39634,
+        "median_listing_price_vnd": 8500000000.0,
+        "median_price_per_m2_vnd": 96273148.14814815
+      },
+      {
+        "name": "Khánh Hòa",
+        "listing_count": 22391,
+        "median_listing_price_vnd": 6500000000.0,
+        "median_price_per_m2_vnd": 81500000.0
+      },
+      {
+        "name": "Hải Phòng",
+        "listing_count": 10459,
+        "median_listing_price_vnd": 4200000000.0,
+        "median_price_per_m2_vnd": 76000000.0
+      },
+      {
+        "name": "Bà Rịa - Vũng Tàu",
+        "listing_count": 6180,
+        "median_listing_price_vnd": 6100000000.0,
+        "median_price_per_m2_vnd": 74786324.78632478
+      },
+      {
+        "name": "Hưng Yên",
+        "listing_count": 514,
+        "median_listing_price_vnd": 5600000000.0,
+        "median_price_per_m2_vnd": 60990338.16425121
+      },
+      {
+        "name": "Bình Định",
+        "listing_count": 848,
+        "median_listing_price_vnd": 3595000000.0,
+        "median_price_per_m2_vnd": 60000000.0
+      },
+      {
+        "name": "Ninh Bình",
+        "listing_count": 102,
+        "median_listing_price_vnd": 4300000000.0,
+        "median_price_per_m2_vnd": 59541666.66666667
+      },
+      {
+        "name": "Lâm Đồng",
+        "listing_count": 4328,
+        "median_listing_price_vnd": 6000000000.0,
+        "median_price_per_m2_vnd": 59404761.9047619
+      },
+      {
+        "name": "Cần Thơ",
+        "listing_count": 2749,
+        "median_listing_price_vnd": 4000000000.0,
+        "median_price_per_m2_vnd": 58676470.5882353
+      },
+      {
+        "name": "Quảng Ninh",
+        "listing_count": 863,
+        "median_listing_price_vnd": 4800000000.0,
+        "median_price_per_m2_vnd": 57142857.14285714
+      },
+      {
+        "name": "Hải Dương",
+        "listing_count": 314,
+        "median_listing_price_vnd": 2875000000.0,
+        "median_price_per_m2_vnd": 55653021.44249512
+      },
+      {
+        "name": "Nghệ An",
+        "listing_count": 218,
+        "median_listing_price_vnd": 6000000000.0,
+        "median_price_per_m2_vnd": 52800000.0
+      },
+      {
+        "name": "Bắc Ninh",
+        "listing_count": 850,
+        "median_listing_price_vnd": 4400000000.0,
+        "median_price_per_m2_vnd": 51454021.72317628
+      },
+      {
+        "name": "Thái Bình",
+        "listing_count": 605,
+        "median_listing_price_vnd": 2000000000.0,
+        "median_price_per_m2_vnd": 50000000.0
+      },
+      {
+        "name": "Quảng Nam",
+        "listing_count": 1466,
+        "median_listing_price_vnd": 8245000000.0,
+        "median_price_per_m2_vnd": 49000000.0
+      },
+      {
+        "name": "Hà Nam",
+        "listing_count": 245,
+        "median_listing_price_vnd": 3900000000.0,
+        "median_price_per_m2_vnd": 45333333.333333336
+      },
+      {
+        "name": "Bình Dương",
+        "listing_count": 24374,
+        "median_listing_price_vnd": 4175000000.0,
+        "median_price_per_m2_vnd": 44750367.18876725
+      },
+      {
+        "name": "Thanh Hóa",
+        "listing_count": 650,
+        "median_listing_price_vnd": 3000000000.0,
+        "median_price_per_m2_vnd": 39727362.75298633
+      },
+      {
+        "name": "Nam Định",
+        "listing_count": 586,
+        "median_listing_price_vnd": 2250000000.0,
+        "median_price_per_m2_vnd": 39625000.0
+      },
+      {
+        "name": "Lào Cai",
+        "listing_count": 449,
+        "median_listing_price_vnd": 4000000000.0,
+        "median_price_per_m2_vnd": 39235412.47484909
+      },
+      {
+        "name": "Vĩnh Phúc",
+        "listing_count": 562,
+        "median_listing_price_vnd": 4000000000.0,
+        "median_price_per_m2_vnd": 36796536.796536796
+      },
+      {
+        "name": "Huế",
+        "listing_count": 1797,
+        "median_listing_price_vnd": 3000000000.0,
+        "median_price_per_m2_vnd": 32800000.0
+      },
+      {
+        "name": "Quảng Bình",
+        "listing_count": 89,
+        "median_listing_price_vnd": 4300000000.0,
+        "median_price_per_m2_vnd": 32764811.49012567
+      },
+      {
+        "name": "Thái Nguyên",
+        "listing_count": 230,
+        "median_listing_price_vnd": 3404000000.0,
+        "median_price_per_m2_vnd": 32410117.056856185
+      },
+      {
+        "name": "Phú Thọ",
+        "listing_count": 161,
+        "median_listing_price_vnd": 3960000000.0,
+        "median_price_per_m2_vnd": 32258064.51612903
+      },
+      {
+        "name": "Đồng Nai",
+        "listing_count": 11751,
+        "median_listing_price_vnd": 3000000000.0,
+        "median_price_per_m2_vnd": 31343283.58208955
+      },
+      {
+        "name": "Điện Biên",
+        "listing_count": 29,
+        "median_listing_price_vnd": 3000000000.0,
+        "median_price_per_m2_vnd": 30597014.925373133
+      },
+      {
+        "name": "Lạng Sơn",
+        "listing_count": 116,
+        "median_listing_price_vnd": 2175000000.0,
+        "median_price_per_m2_vnd": 29545940.170940172
+      },
+      {
+        "name": "Đắk Lắk",
+        "listing_count": 1489,
+        "median_listing_price_vnd": 3100000000.0,
+        "median_price_per_m2_vnd": 29393939.393939395
+      },
+      {
+        "name": "Bắc Giang",
+        "listing_count": 188,
+        "median_listing_price_vnd": 3408000000.0,
+        "median_price_per_m2_vnd": 28955882.352941178
+      },
+      {
+        "name": "An Giang",
+        "listing_count": 405,
+        "median_listing_price_vnd": 1980000000.0,
+        "median_price_per_m2_vnd": 26990000.0
+      },
+      {
+        "name": "Kiên Giang",
+        "listing_count": 814,
+        "median_listing_price_vnd": 2750000000.0,
+        "median_price_per_m2_vnd": 25900000.0
+      },
+      {
+        "name": "Phú Yên",
+        "listing_count": 391,
+        "median_listing_price_vnd": 3000000000.0,
+        "median_price_per_m2_vnd": 24590163.93442623
+      },
+      {
+        "name": "Bình Thuận",
+        "listing_count": 749,
+        "median_listing_price_vnd": 3500000000.0,
+        "median_price_per_m2_vnd": 24444444.444444444
+      },
+      {
+        "name": "Quảng Trị",
+        "listing_count": 39,
+        "median_listing_price_vnd": 3800000000.0,
+        "median_price_per_m2_vnd": 23166666.666666668
+      },
+      {
+        "name": "Long An",
+        "listing_count": 4544,
+        "median_listing_price_vnd": 2300000000.0,
+        "median_price_per_m2_vnd": 22938478.143551
+      },
+      {
+        "name": "Bắc Kạn",
+        "listing_count": 2,
+        "median_listing_price_vnd": 2175000000.0,
+        "median_price_per_m2_vnd": 22787234.04255319
+      },
+      {
+        "name": "Tuyên Quang",
+        "listing_count": 32,
+        "median_listing_price_vnd": 2000000000.0,
+        "median_price_per_m2_vnd": 22364371.995368302
+      },
+      {
+        "name": "Ninh Thuận",
+        "listing_count": 311,
+        "median_listing_price_vnd": 2800000000.0,
+        "median_price_per_m2_vnd": 21052631.57894737
+      },
+      {
+        "name": "Tiền Giang",
+        "listing_count": 924,
+        "median_listing_price_vnd": 2050000000.0,
+        "median_price_per_m2_vnd": 20000000.0
+      },
+      {
+        "name": "Hà Giang",
+        "listing_count": 48,
+        "median_listing_price_vnd": 2365000000.0,
+        "median_price_per_m2_vnd": 19211309.523809522
+      },
+      {
+        "name": "Đồng Tháp",
+        "listing_count": 194,
+        "median_listing_price_vnd": 2200000000.0,
+        "median_price_per_m2_vnd": 18731725.14619883
+      },
+      {
+        "name": "Cao Bằng",
+        "listing_count": 37,
+        "median_listing_price_vnd": 2000000000.0,
+        "median_price_per_m2_vnd": 18691588.78504673
+      },
+      {
+        "name": "Hà Tĩnh",
+        "listing_count": 40,
+        "median_listing_price_vnd": 2000000000.0,
+        "median_price_per_m2_vnd": 18666666.666666668
+      },
+      {
+        "name": "Kon Tum",
+        "listing_count": 83,
+        "median_listing_price_vnd": 2900000000.0,
+        "median_price_per_m2_vnd": 18571428.57142857
+      },
+      {
+        "name": "Vĩnh Long",
+        "listing_count": 295,
+        "median_listing_price_vnd": 1900000000.0,
+        "median_price_per_m2_vnd": 18456375.838926174
+      },
+      {
+        "name": "Sóc Trăng",
+        "listing_count": 168,
+        "median_listing_price_vnd": 1480000000.0,
+        "median_price_per_m2_vnd": 18389694.041867957
+      },
+      {
+        "name": "Yên Bái",
+        "listing_count": 64,
+        "median_listing_price_vnd": 1900000000.0,
+        "median_price_per_m2_vnd": 17819444.444444444
+      },
+      {
+        "name": "Hậu Giang",
+        "listing_count": 97,
+        "median_listing_price_vnd": 1590000000.0,
+        "median_price_per_m2_vnd": 17666666.666666668
+      },
+      {
+        "name": "Quảng Ngãi",
+        "listing_count": 145,
+        "median_listing_price_vnd": 2150000000.0,
+        "median_price_per_m2_vnd": 17647058.82352941
+      },
+      {
+        "name": "Bạc Liêu",
+        "listing_count": 36,
+        "median_listing_price_vnd": 1725000000.0,
+        "median_price_per_m2_vnd": 17183257.918552034
+      },
+      {
+        "name": "Sơn La",
+        "listing_count": 16,
+        "median_listing_price_vnd": 1550000000.0,
+        "median_price_per_m2_vnd": 16682388.083166294
+      },
+      {
+        "name": "Cà Mau",
+        "listing_count": 192,
+        "median_listing_price_vnd": 1825000000.0,
+        "median_price_per_m2_vnd": 15870370.37037037
+      },
+      {
+        "name": "Gia Lai",
+        "listing_count": 137,
+        "median_listing_price_vnd": 1900000000.0,
+        "median_price_per_m2_vnd": 15000000.0
+      },
+      {
+        "name": "Hòa Bình",
+        "listing_count": 166,
+        "median_listing_price_vnd": 2500000000.0,
+        "median_price_per_m2_vnd": 12890793.71407688
+      },
+      {
+        "name": "Bến Tre",
+        "listing_count": 1196,
+        "median_listing_price_vnd": 1550000000.0,
+        "median_price_per_m2_vnd": 12736185.383244205
+      },
+      {
+        "name": "Trà Vinh",
+        "listing_count": 74,
+        "median_listing_price_vnd": 995000000.0,
+        "median_price_per_m2_vnd": 10156288.156288156
+      },
+      {
+        "name": "Bình Phước",
+        "listing_count": 290,
+        "median_listing_price_vnd": 1650000000.0,
+        "median_price_per_m2_vnd": 10000000.0
+      },
+      {
+        "name": "Lai Châu",
+        "listing_count": 33,
+        "median_listing_price_vnd": 1300000000.0,
+        "median_price_per_m2_vnd": 9523809.523809524
+      },
+      {
+        "name": "Đắk Nông",
+        "listing_count": 49,
+        "median_listing_price_vnd": 2300000000.0,
+        "median_price_per_m2_vnd": 9428571.42857143
+      },
+      {
+        "name": "Tây Ninh",
+        "listing_count": 1004,
+        "median_listing_price_vnd": 1200000000.0,
+        "median_price_per_m2_vnd": 7790348.837209303
+      }
+    ]
+  },
+  "evaluation": {
+    "rows": 226346,
+    "period": "2025-12-17 – 2026-02-08",
+    "actual_predicted_deciles": [
+      {
+        "rows": 22688,
+        "actual_median_vnd": 3200000000.0,
+        "predicted_median_vnd": 4854643454.948704
+      },
+      {
+        "rows": 23081,
+        "actual_median_vnd": 4800000000.0,
+        "predicted_median_vnd": 6088638572.461952
+      },
+      {
+        "rows": 22427,
+        "actual_median_vnd": 5900000000.0,
+        "predicted_median_vnd": 6794821200.1541195
+      },
+      {
+        "rows": 22921,
+        "actual_median_vnd": 6900000000.0,
+        "predicted_median_vnd": 7567809435.766998
+      },
+      {
+        "rows": 22421,
+        "actual_median_vnd": 7900000000.0,
+        "predicted_median_vnd": 8345292035.38701
+      },
+      {
+        "rows": 22271,
+        "actual_median_vnd": 8900000000.0,
+        "predicted_median_vnd": 9023583511.422876
+      },
+      {
+        "rows": 22724,
+        "actual_median_vnd": 11000000000.0,
+        "predicted_median_vnd": 10071360356.168072
+      },
+      {
+        "rows": 22575,
+        "actual_median_vnd": 14700000000.0,
+        "predicted_median_vnd": 11820979906.95962
+      },
+      {
+        "rows": 22634,
+        "actual_median_vnd": 22000000000.0,
+        "predicted_median_vnd": 14432561907.825369
+      },
+      {
+        "rows": 22604,
+        "actual_median_vnd": 47000000000.0,
+        "predicted_median_vnd": 23338590292.624138
+      }
+    ],
+    "mae_by_province": [
+      {
+        "name": "Đắk Nông",
+        "rows": 4,
+        "mae_log": 3.3638133607588747,
+        "mae_vnd": 66851157378.0898
+      },
+      {
+        "name": "Bạc Liêu",
+        "rows": 1,
+        "mae_log": 2.803046903867621,
+        "mae_vnd": 162695698630.0664
+      },
+      {
+        "name": "Phú Thọ",
+        "rows": 18,
+        "mae_log": 1.8282332442172557,
+        "mae_vnd": 19086490527.285797
+      },
+      {
+        "name": "Bình Phước",
+        "rows": 36,
+        "mae_log": 1.817427611201356,
+        "mae_vnd": 22407748291.75028
+      },
+      {
+        "name": "Tây Ninh",
+        "rows": 163,
+        "mae_log": 1.4496393393219542,
+        "mae_vnd": 9653092101.091223
+      },
+      {
+        "name": "Lào Cai",
+        "rows": 20,
+        "mae_log": 1.1838187432929004,
+        "mae_vnd": 25168018252.019867
+      },
+      {
+        "name": "Hà Nam",
+        "rows": 28,
+        "mae_log": 1.150926790034156,
+        "mae_vnd": 9918848697.9538
+      },
+      {
+        "name": "Cà Mau",
+        "rows": 5,
+        "mae_log": 1.072067978139129,
+        "mae_vnd": 5684327471.087479
+      },
+      {
+        "name": "Hà Tĩnh",
+        "rows": 3,
+        "mae_log": 1.067526088108347,
+        "mae_vnd": 4779885379.297729
+      },
+      {
+        "name": "Gia Lai",
+        "rows": 7,
+        "mae_log": 1.0512607691631242,
+        "mae_vnd": 3874458375.7770276
+      },
+      {
+        "name": "Nghệ An",
+        "rows": 17,
+        "mae_log": 0.9975454534093603,
+        "mae_vnd": 5788506468.517357
+      },
+      {
+        "name": "Bến Tre",
+        "rows": 75,
+        "mae_log": 0.9735366807069211,
+        "mae_vnd": 5569619216.1177435
+      },
+      {
+        "name": "Lai Châu",
+        "rows": 1,
+        "mae_log": 0.9175504494052085,
+        "mae_vnd": 2329884482.82343
+      },
+      {
+        "name": "Hưng Yên",
+        "rows": 51,
+        "mae_log": 0.8972298714555123,
+        "mae_vnd": 4651125742.359505
+      },
+      {
+        "name": "Hòa Bình",
+        "rows": 22,
+        "mae_log": 0.8871890782019595,
+        "mae_vnd": 2669198463.3401647
+      },
+      {
+        "name": "Vĩnh Phúc",
+        "rows": 58,
+        "mae_log": 0.8797730566907546,
+        "mae_vnd": 9910108145.434029
+      },
+      {
+        "name": "An Giang",
+        "rows": 38,
+        "mae_log": 0.8724082841166274,
+        "mae_vnd": 8624477465.275387
+      },
+      {
+        "name": "Sóc Trăng",
+        "rows": 6,
+        "mae_log": 0.8388921230421952,
+        "mae_vnd": 1451797700.5617733
+      },
+      {
+        "name": "Thanh Hóa",
+        "rows": 59,
+        "mae_log": 0.835378820938097,
+        "mae_vnd": 9173173231.021648
+      },
+      {
+        "name": "Bắc Giang",
+        "rows": 32,
+        "mae_log": 0.8265352812775821,
+        "mae_vnd": 10483873836.045527
+      },
+      {
+        "name": "Quảng Ninh",
+        "rows": 120,
+        "mae_log": 0.7860022321383908,
+        "mae_vnd": 8019841496.7758875
+      },
+      {
+        "name": "Lâm Đồng",
+        "rows": 475,
+        "mae_log": 0.7741978318842101,
+        "mae_vnd": 12145926958.32453
+      },
+      {
+        "name": "Tiền Giang",
+        "rows": 143,
+        "mae_log": 0.7656992956079061,
+        "mae_vnd": 9116752779.40725
+      },
+      {
+        "name": "Bình Thuận",
+        "rows": 129,
+        "mae_log": 0.7561600932131123,
+        "mae_vnd": 6820891472.911205
+      },
+      {
+        "name": "Bắc Ninh",
+        "rows": 150,
+        "mae_log": 0.7333914888007823,
+        "mae_vnd": 3361425069.9056683
+      },
+      {
+        "name": "Vĩnh Long",
+        "rows": 15,
+        "mae_log": 0.73116268839189,
+        "mae_vnd": 2326015197.7493415
+      },
+      {
+        "name": "Phú Yên",
+        "rows": 33,
+        "mae_log": 0.7208003043372477,
+        "mae_vnd": 6910507727.719636
+      },
+      {
+        "name": "Bình Định",
+        "rows": 86,
+        "mae_log": 0.7132687090595482,
+        "mae_vnd": 4302014134.570367
+      },
+      {
+        "name": "Quảng Bình",
+        "rows": 8,
+        "mae_log": 0.7041432112372501,
+        "mae_vnd": 2505629681.1629324
+      },
+      {
+        "name": "Thái Bình",
+        "rows": 25,
+        "mae_log": 0.6993660664525967,
+        "mae_vnd": 4692402333.206357
+      },
+      {
+        "name": "Ninh Thuận",
+        "rows": 57,
+        "mae_log": 0.6976912795518919,
+        "mae_vnd": 5453899565.458734
+      },
+      {
+        "name": "Quảng Nam",
+        "rows": 219,
+        "mae_log": 0.6841551664404864,
+        "mae_vnd": 11799335688.58999
+      },
+      {
+        "name": "Đồng Tháp",
+        "rows": 9,
+        "mae_log": 0.6821391095225091,
+        "mae_vnd": 6876243381.763335
+      },
+      {
+        "name": "Kon Tum",
+        "rows": 9,
+        "mae_log": 0.6804867369709768,
+        "mae_vnd": 3600289683.2012444
+      },
+      {
+        "name": "Quảng Ngãi",
+        "rows": 28,
+        "mae_log": 0.6776116433319287,
+        "mae_vnd": 5893105401.087909
+      },
+      {
+        "name": "Hà Giang",
+        "rows": 1,
+        "mae_log": 0.6272231696708346,
+        "mae_vnd": 3664096823.9431067
+      },
+      {
+        "name": "Bà Rịa - Vũng Tàu",
+        "rows": 817,
+        "mae_log": 0.6203384648652112,
+        "mae_vnd": 10185542979.641817
+      },
+      {
+        "name": "Lạng Sơn",
+        "rows": 7,
+        "mae_log": 0.5846343425750743,
+        "mae_vnd": 2761660492.59744
+      },
+      {
+        "name": "Hải Dương",
+        "rows": 47,
+        "mae_log": 0.5829565402596855,
+        "mae_vnd": 2387067908.7803698
+      },
+      {
+        "name": "Thái Nguyên",
+        "rows": 10,
+        "mae_log": 0.5612093030977388,
+        "mae_vnd": 1879289347.5103168
+      },
+      {
+        "name": "Cần Thơ",
+        "rows": 318,
+        "mae_log": 0.5538246061182719,
+        "mae_vnd": 4963235458.275062
+      },
+      {
+        "name": "Ninh Bình",
+        "rows": 19,
+        "mae_log": 0.5212640231956337,
+        "mae_vnd": 4242005808.371517
+      },
+      {
+        "name": "Sơn La",
+        "rows": 3,
+        "mae_log": 0.517398578365718,
+        "mae_vnd": 832378136.5991507
+      },
+      {
+        "name": "Đắk Lắk",
+        "rows": 56,
+        "mae_log": 0.5078676461831652,
+        "mae_vnd": 4422870505.721679
+      },
+      {
+        "name": "Khánh Hòa",
+        "rows": 3611,
+        "mae_log": 0.500921764120215,
+        "mae_vnd": 6614844296.349498
+      },
+      {
+        "name": "Long An",
+        "rows": 748,
+        "mae_log": 0.4962525228689128,
+        "mae_vnd": 3486429622.8893046
+      },
+      {
+        "name": "Hải Phòng",
+        "rows": 1667,
+        "mae_log": 0.46152094536312305,
+        "mae_vnd": 4031855743.518503
+      },
+      {
+        "name": "Tuyên Quang",
+        "rows": 2,
+        "mae_log": 0.4236773047808775,
+        "mae_vnd": 1912485866.5888717
+      },
+      {
+        "name": "Đồng Nai",
+        "rows": 2030,
+        "mae_log": 0.42212192776579227,
+        "mae_vnd": 3555527383.7687078
+      },
+      {
+        "name": "Điện Biên",
+        "rows": 1,
+        "mae_log": 0.40494976316007936,
+        "mae_vnd": 1397836109.3403535
+      },
+      {
+        "name": "Bình Dương",
+        "rows": 4063,
+        "mae_log": 0.3971267510310838,
+        "mae_vnd": 4171533549.956736
+      },
+      {
+        "name": "Kiên Giang",
+        "rows": 118,
+        "mae_log": 0.39710338833634445,
+        "mae_vnd": 4307381691.8920145
+      },
+      {
+        "name": "Quảng Trị",
+        "rows": 4,
+        "mae_log": 0.38464435715447465,
+        "mae_vnd": 940954732.574461
+      },
+      {
+        "name": "Đà Nẵng",
+        "rows": 6468,
+        "mae_log": 0.38188155487099396,
+        "mae_vnd": 7384936353.440568
+      },
+      {
+        "name": "Hà Nội",
+        "rows": 64887,
+        "mae_log": 0.38001946938142867,
+        "mae_vnd": 10376259073.835001
+      },
+      {
+        "name": "Huế",
+        "rows": 153,
+        "mae_log": 0.37465895955696205,
+        "mae_vnd": 4308888909.607497
+      },
+      {
+        "name": "Yên Bái",
+        "rows": 6,
+        "mae_log": 0.3635864512099752,
+        "mae_vnd": 862500969.1947552
+      },
+      {
+        "name": "Hậu Giang",
+        "rows": 10,
+        "mae_log": 0.33665735324472196,
+        "mae_vnd": 967345537.0683014
+      },
+      {
+        "name": "Hồ Chí Minh",
+        "rows": 139125,
+        "mae_log": 0.3327771549453032,
+        "mae_vnd": 8356801885.772336
+      },
+      {
+        "name": "Nam Định",
+        "rows": 25,
+        "mae_log": 0.3051958243593515,
+        "mae_vnd": 1018130505.3330182
+      }
+    ],
+    "model_metrics": [
+      {
+        "name": "TN1 Lasso",
+        "val_rmse_log": 0.5086886745548822,
+        "val_mae_log": 0.3604634703826043,
+        "val_r2_log": 0.6391551812374863,
+        "val_mape_pct": 47.22004198438039,
+        "cv_rmse_log_mean": 0.5287961695269587,
+        "cv_rmse_log_std": 0.015487987065930305,
+        "cv_mae_log_mean": 0.37917424529451577,
+        "cv_mae_log_std": 0.012301667181341668,
+        "weighted_score": 4.346666666666668
+      },
+      {
+        "name": "TN1 Ridge",
+        "val_rmse_log": 0.5254214844090097,
+        "val_mae_log": 0.3691195763585595,
+        "val_r2_log": 0.615025475977987,
+        "val_mape_pct": 50.717329640476336,
+        "cv_rmse_log_mean": 0.5467552646127191,
+        "cv_rmse_log_std": 0.01467555081022775,
+        "cv_mae_log_mean": 0.3883080149436752,
+        "cv_mae_log_std": 0.01227557309131174,
+        "weighted_score": 3.6866666666666665
+      },
+      {
+        "name": "TN2 NumPy MLP",
+        "val_rmse_log": 0.7979153360800019,
+        "val_mae_log": 0.6144481022548233,
+        "val_r2_log": 0.1121697025920938,
+        "val_mape_pct": 47.93819353331891,
+        "cv_rmse_log_mean": 0.5837922064497706,
+        "cv_rmse_log_std": 0.019618241759977374,
+        "cv_mae_log_mean": 0.38864091960687325,
+        "cv_mae_log_std": 0.011696161712767366,
+        "weighted_score": 3.14
+      },
+      {
+        "name": "NumPy OLS",
+        "val_rmse_log": 0.7005571410250956,
+        "val_mae_log": 0.529381335547674,
+        "val_r2_log": 0.31561029927844964,
+        "val_mape_pct": 76.8293396242974,
+        "cv_rmse_log_mean": 0.7265584094249807,
+        "cv_rmse_log_std": 0.020244079865763997,
+        "cv_mae_log_mean": 0.5432914353533114,
+        "cv_mae_log_std": 0.011451864812644569,
+        "weighted_score": 2.9333333333333336
+      },
+      {
+        "name": "TN3 Autoencoder + Ridge",
+        "val_rmse_log": 0.6504395671548096,
+        "val_mae_log": 0.48976416766803443,
+        "val_r2_log": 0.4100295754136444,
+        "val_mape_pct": 77.73586883822492,
+        "cv_rmse_log_mean": 0.632950778313871,
+        "cv_rmse_log_std": 0.018113780945358447,
+        "cv_mae_log_mean": 0.46072393805627215,
+        "cv_mae_log_std": 0.014508160127388682,
+        "weighted_score": 2.2266666666666666
+      },
+      {
+        "name": "Median baseline",
+        "val_rmse_log": 0.8505326596826305,
+        "val_mae_log": 0.6112753550811991,
+        "val_r2_log": -0.008784326921632113,
+        "val_mape_pct": 68.89035958438905,
+        "cv_rmse_log_mean": 0.8547316858856784,
+        "cv_rmse_log_std": 0.010669154815021792,
+        "cv_mae_log_mean": 0.6247301757603374,
+        "cv_mae_log_std": 0.012682721406591784,
+        "weighted_score": 2.0666666666666664
+      }
+    ]
+  },
+  "test_used": false
+}
