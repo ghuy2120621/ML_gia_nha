@@ -121,7 +121,7 @@ Các sweep alpha/iteration mỗi lệnh mất vài phút; lệnh và kết quả
 ## Git snapshot
 
 - Nhánh đang dùng: `develop`.
-- Commit gần nhất tại lúc tạo file này: `8686f6f` (`Explore Lasso alpha and early stopping on temporal CV`), đã push lên `origin/develop`.
+- Commit gần nhất tại lúc tạo file này: `35b9ca4` (`Add detailed AI project handoff`), đã push lên `origin/develop`.
 - `main` chưa được cập nhật từ commit khởi tạo; không tự merge/push main.
 - Working tree đang sạch trước khi thêm file này.
 

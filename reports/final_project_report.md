@@ -93,7 +93,7 @@ python -m src.predict_house examples/house_input.json
 - Lasso 200 vòng cho khả năng tổng quát hóa hơi tốt hơn trong các cửa sổ đã đo nhưng chưa hội tụ theo tolerance; đây là đánh đổi giữa early stopping và nghiệm tối ưu.
 - Sweep sau đó tìm thấy ứng viên alpha 0,00001/1.000 vòng tốt hơn trên CV/validation nhưng vẫn cải thiện ở lưới cuối và chưa hội tụ; chưa thay mô hình đã lưu.
 - MLP/autoencoder dùng sample giới hạn; TN3 còn bỏ một phần đặc trưng vị trí nên không so sánh hoàn toàn cùng bộ đầu vào.
-- Công việc tiếp theo là thu thập thêm dữ liệu theo thời gian, khóa quy trình chọn mô hình bằng train/CV/validation, rồi đánh giá ứng viên alpha 0,0001/500 vòng trên holdout tương lai mới đúng một lần.
+- Công việc tiếp theo để nâng cấp mô hình là thu thập snapshot mới sau 2026-03-30, định nghĩa holdout thời gian tương lai trước khi chọn mô hình, rồi chỉ đánh giá ứng viên đã khóa trên holdout mới một lần. Không thể kết luận ứng viên alpha 0,00001/1.000 vòng tốt hơn trên dữ liệu ngoài mẫu từ kết quả hiện có.
 - Docker và giao diện web không cần cho bản nghiên cứu/CLI hiện tại.
 
 ## Tệp liên quan

@@ -7,7 +7,7 @@
 - **Diễn giải mục tiêu:** `price` là giá niêm yết trong tin, không phải giá giao dịch đã chốt; `published_at` là ngày đăng tin.
 - **Ràng buộc:** Mô hình cuối do dự án tự xây dựng và huấn luyện; chia dữ liệu theo thời gian; chỉ fit tiền xử lý trên train; chỉ đánh giá test một lần ở cuối; cố định random seed.
 - **Trạng thái tổng thể:** Nghiên cứu ban đầu và CLI hoàn thành; tinh chỉnh khám phá tìm ứng viên mới nhưng chưa hội tụ/độc lập, artifact cũ vẫn giữ.
-- **Cập nhật gần nhất:** 2026-11-28 — mở rộng alpha/đường học trên CV-validation; không dùng lại test.
+- **Cập nhật gần nhất:** 2026-11-29 — rà soát trạng thái và đồng bộ hướng dẫn; không dùng lại test.
 
 ## Cấu trúc thư mục
 
@@ -95,3 +95,10 @@ requirements.txt
 - Random seed: **42** cho power iteration và các bước lấy mẫu thử nghiệm.
 - Trạng thái lấy dữ liệu: **Đủ 10 shard; 3.500.744 dòng Parquet đã được kiểm tra metadata.**
 - Kết quả EDA thực đo: **Đã ghi tại `reports/01_eda.md`; đây là giá niêm yết, phạm vi thời gian 2025-06-01 đến 2026-03-30.**
+
+## Trạng thái hoàn tất
+
+- Phạm vi dự án nghiên cứu/CLI trong đề bài ban đầu đã hoàn thành; Docker và web demo là tùy chọn, không thuộc tiêu chí hoàn tất hiện tại.
+- Artifact hiện tại chỉ được bảo chứng bởi đánh giá test alpha=0,001/200 vòng trong `reports/10_final_test.md`.
+- Ứng viên alpha=1e-5/1.000 vòng chỉ có kết quả train/CV/validation, còn cải thiện ở biên khảo sát và chưa hội tụ theo tolerance; chưa triển khai ứng viên này.
+- Chỉ mở lại việc nâng cấp mô hình khi có dữ liệu mới sau snapshot hiện tại. Định nghĩa holdout tương lai trước khi chọn mô hình, rồi chấm holdout đó một lần.
