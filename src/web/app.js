@@ -28,6 +28,10 @@
   ];
 
   const form = document.getElementById("predict-form");
+  const formErrors = document.getElementById("form-errors");
+  const formErrorList = document.getElementById("form-error-list");
+  const predictionPage = document.getElementById("page-predict");
+  const resultHeading = document.getElementById("result-heading");
   const submitBtn = document.getElementById("submit-btn");
   const resetBtn = document.getElementById("reset-btn");
   const spinner = submitBtn.querySelector(".btn-spinner");
@@ -42,7 +46,6 @@
   const SVG_NS = "http://www.w3.org/2000/svg";
 
   let isSubmitting = false;
-  let modelAvailable = true;
 
   function setFieldError(field, message) {
     const input = document.getElementById(field);
@@ -61,10 +64,38 @@
 
   function clearAllFieldErrors() {
     ALL_FIELDS.forEach((field) => setFieldError(field, ""));
+    formErrorList.replaceChildren();
+    formErrors.hidden = true;
+  }
+
+  function showFormErrors(errors) {
+    const messages = Object.entries(errors);
+    for (const [field, message] of messages) {
+      const input = document.getElementById(field);
+      if (!input || !form.contains(input)) continue;
+      setFieldError(field, message);
+      const link = document.createElement("a");
+      link.href = `#${field}`;
+      link.textContent = message;
+      link.addEventListener("click", (event) => {
+        event.preventDefault();
+        const details = input.closest("details");
+        if (details) details.open = true;
+        input.focus();
+      });
+      const item = document.createElement("li");
+      item.dataset.field = field;
+      item.appendChild(link);
+      formErrorList.appendChild(item);
+    }
+    formErrors.hidden = !formErrorList.childElementCount;
+    if (!formErrors.hidden && !predictionPage.hidden) formErrors.focus();
+    return !formErrors.hidden;
   }
 
   function setSubmitting(loading) {
     isSubmitting = loading;
+    form.setAttribute("aria-busy", String(loading));
     submitBtn.disabled = loading;
     resetBtn.disabled = loading;
     spinner.hidden = !loading;
@@ -94,6 +125,9 @@
     resultExact.textContent = data.formatted_exact;
     renderPriceGuidance(data.price_guidance || {});
     resultContent.hidden = false;
+    if (!predictionPage.hidden && (form.contains(document.activeElement) || document.activeElement === document.body)) {
+      resultHeading.focus();
+    }
   }
 
   function renderPriceGuidance(guidance) {
@@ -130,7 +164,7 @@
       const name = document.createElement("strong");
       name.textContent = item.name;
       const price = document.createElement("span");
-      price.textContent = `${formatMoney(item.median_price_per_m2_vnd, true)} /m²`;
+      price.textContent = formatMoney(item.median_price_per_m2_vnd, true);
       const count = document.createElement("small");
       const delta = Number(item.difference_pct);
       count.textContent = `${formatCount(item.rows)} tin · ${delta < 0 ? "thấp hơn" : "cao hơn"} dự đoán ${Math.abs(delta).toFixed(1)}%`;
@@ -159,81 +193,138 @@
     return node;
   }
 
+  function tableRow(heading, values) {
+    const row = document.createElement("tr");
+    const label = document.createElement("th");
+    label.scope = "row";
+    label.textContent = heading;
+    row.appendChild(label);
+    for (const value of values) {
+      const cell = document.createElement("td");
+      cell.textContent = value;
+      row.appendChild(cell);
+    }
+    return row;
+  }
+
+  function normalizePlace(text) {
+    return text.trim().toLocaleLowerCase("vi").normalize("NFD").replace(/\p{M}/gu, "").replace(/đ/g, "d");
+  }
+
+  function renderPeriod(id, period) {
+    const label = document.getElementById(id);
+    const dates = period.match(/^(\d{4})-(\d{2})-(\d{2})\s*[–—-]\s*(\d{4})-(\d{2})-(\d{2})$/);
+    if (!dates) {
+      label.textContent = period;
+      return;
+    }
+    const date = (year, month, day) => {
+      const time = document.createElement("time");
+      time.dateTime = `${year}-${month}-${day}`;
+      time.textContent = `${day}/${month}/${year}`;
+      return time;
+    };
+    label.replaceChildren(date(...dates.slice(1, 4)), " – ", date(...dates.slice(4, 7)));
+  }
+
   function renderMarket(data) {
     const market = data.market;
     document.getElementById("market-total").textContent = formatCount(market.total_listings);
-    document.getElementById("market-period").textContent = market.period;
+    renderPeriod("market-period", market.period);
     document.getElementById("market-province-count").textContent = formatCount(market.province_count);
     document.getElementById("market-highest-price").textContent = formatMoney(market.highest_median.median_listing_price_vnd);
     document.getElementById("market-highest-name").textContent =
       `${market.highest_median.name} · ${formatCount(market.highest_median.listing_count)} tin`;
 
     const chart = document.getElementById("market-chart");
-    chart.setAttribute("viewBox", "0 0 760 460");
-    chart.replaceChildren();
     const top = market.by_province.filter((row) => row.median_price_per_m2_vnd != null).slice(0, 10);
     const max = Math.max(...top.map((row) => Number(row.median_price_per_m2_vnd)), 1);
-    top.forEach((row, index) => {
-      const y = 24 + index * 43;
-      chart.append(
-        svgElement("text", { x: 0, y: y + 17, class: "chart-label" }, row.name),
-        svgElement("rect", { x: 190, y, width: Math.max(2, 385 * row.median_price_per_m2_vnd / max), height: 25, rx: 3, class: "chart-bar" }),
-        svgElement("text", { x: 590, y: y + 17, class: "chart-value" }, formatMoney(row.median_price_per_m2_vnd, true))
-      );
-    });
+    chart.replaceChildren(...top.map((row) => {
+      const item = document.createElement("li");
+      const name = document.createElement("span");
+      name.textContent = row.name;
+      const track = document.createElement("span");
+      track.className = "chart-track";
+      track.setAttribute("aria-hidden", "true");
+      const bar = document.createElement("span");
+      bar.style.width = `${100 * row.median_price_per_m2_vnd / max}%`;
+      track.appendChild(bar);
+      const value = document.createElement("strong");
+      value.textContent = formatMoney(row.median_price_per_m2_vnd, true);
+      item.append(name, track, value);
+      return item;
+    }));
 
     const body = document.getElementById("market-table-body");
-    body.replaceChildren();
-    market.by_province.forEach((row) => {
-      const tr = document.createElement("tr");
-      [row.name, formatCount(row.listing_count), formatMoney(row.median_listing_price_vnd), formatMoney(row.median_price_per_m2_vnd, true)]
-        .forEach((value) => {
-          const td = document.createElement("td");
-          td.textContent = value;
-          tr.appendChild(td);
-        });
-      body.appendChild(tr);
-    });
+    const search = document.getElementById("market-search");
+    const tableScroll = document.getElementById("market-table-scroll");
+    const tableCount = document.getElementById("market-table-count");
+    const noResults = document.getElementById("market-no-results");
+    const rows = market.by_province.map((row) => ({
+      key: normalizePlace(row.name),
+      element: tableRow(row.name, [
+        formatCount(row.listing_count),
+        formatMoney(row.median_listing_price_vnd),
+        formatMoney(row.median_price_per_m2_vnd, true),
+      ]),
+    }));
+    function filterMarketTable() {
+      const query = normalizePlace(search.value);
+      const matches = rows.filter((row) => row.key.includes(query));
+      body.replaceChildren(...matches.map((row) => row.element));
+      const empty = matches.length === 0;
+      tableScroll.hidden = empty;
+      noResults.hidden = !empty;
+      tableScroll.scrollTop = 0;
+      tableCount.textContent = `${formatCount(matches.length)} tỉnh/thành`;
+    }
+    search.disabled = false;
+    search.addEventListener("input", filterMarketTable);
+    filterMarketTable();
     document.getElementById("market-source").textContent =
-      `Nguồn: ${data.source}. ${market.scope} Giai đoạn: ${market.period}. Giá là giá niêm yết, không phải giá giao dịch.`;
+      `${market.scope} Giai đoạn: ${market.period}.`;
   }
 
   function renderActualPredicted(points) {
     const chart = document.getElementById("actual-predicted-chart");
-    chart.setAttribute("viewBox", "0 0 760 440");
+    chart.setAttribute("viewBox", "0 0 420 250");
     chart.replaceChildren();
     const values = points.flatMap((point) => [Number(point.actual_median_vnd), Number(point.predicted_median_vnd)]).filter((n) => n > 0);
-    const min = Math.log10(Math.min(...values));
-    const max = Math.log10(Math.max(...values));
-    const left = 84, right = 720, top = 30, bottom = 365;
+    const min = Math.log10(Math.min(...values)) - 0.05;
+    const max = Math.log10(Math.max(...values)) + 0.05;
+    const left = 64, right = 398, top = 14, bottom = 217;
     const scaleX = (value) => left + (Math.log10(value) - min) / (max - min || 1) * (right - left);
     const scaleY = (value) => bottom - (Math.log10(value) - min) / (max - min || 1) * (bottom - top);
+    for (let exponent = Math.floor(min); exponent <= Math.floor(max); exponent += 1) {
+      for (const step of [1, 3]) {
+        const value = step * 10 ** exponent;
+        const x = scaleX(value);
+        const y = scaleY(value);
+        if (x < left || x > right || y < top || y > bottom) continue;
+        chart.append(
+          svgElement("line", { x1: x, y1: top, x2: x, y2: bottom, class: "chart-gridline" }),
+          svgElement("line", { x1: left, y1: y, x2: right, y2: y, class: "chart-gridline" }),
+          svgElement("text", { x, y: bottom + 20, "text-anchor": "middle", class: "chart-axis-label" }, formatMoney(value)),
+          svgElement("text", { x: left - 8, y: y + 4, "text-anchor": "end", class: "chart-axis-label" }, formatMoney(value))
+        );
+      }
+    }
     chart.append(
       svgElement("line", { x1: left, y1: bottom, x2: right, y2: top, class: "chart-reference" }),
       svgElement("line", { x1: left, y1: top, x2: left, y2: bottom, class: "chart-axis" }),
-      svgElement("line", { x1: left, y1: bottom, x2: right, y2: bottom, class: "chart-axis" }),
-      svgElement("text", { x: 345, y: 420, class: "chart-axis-label" }, "Trung vị giá thực tế · VND, thang log"),
-      svgElement("text", { x: 18, y: 225, transform: "rotate(-90 18 225)", class: "chart-axis-label" }, "Trung vị giá dự đoán · VND, thang log")
+      svgElement("line", { x1: left, y1: bottom, x2: right, y2: bottom, class: "chart-axis" })
     );
     points.forEach((point, index) => {
       const x = scaleX(Number(point.actual_median_vnd));
       const y = scaleY(Number(point.predicted_median_vnd));
       const dot = svgElement("circle", { cx: x, cy: y, r: 6, class: "chart-dot" });
-      dot.appendChild(svgElement("title", {}, `Nhóm ${index + 1}: thực ${formatMoney(point.actual_median_vnd)}, dự đoán ${formatMoney(point.predicted_median_vnd)}, ${formatCount(point.rows)} tin`));
+      dot.appendChild(svgElement("title", {}, `Nhóm ${index + 1}: niêm yết ${formatMoney(point.actual_median_vnd)}, dự đoán ${formatMoney(point.predicted_median_vnd)}, ${formatCount(point.rows)} tin`));
       chart.appendChild(dot);
     });
     const body = document.getElementById("actual-predicted-body");
-    body.replaceChildren();
-    points.forEach((point, index) => {
-      const tr = document.createElement("tr");
-      [`Nhóm ${index + 1}`, formatCount(point.rows), formatMoney(point.actual_median_vnd), formatMoney(point.predicted_median_vnd)]
-        .forEach((value) => {
-          const td = document.createElement("td");
-          td.textContent = value;
-          tr.appendChild(td);
-        });
-      body.appendChild(tr);
-    });
+    body.replaceChildren(...points.map((point, index) =>
+      tableRow(`Nhóm ${index + 1}`, [formatCount(point.rows), formatMoney(point.actual_median_vnd), formatMoney(point.predicted_median_vnd)])
+    ));
   }
 
   function renderEvaluation(data) {
@@ -245,56 +336,54 @@
     document.getElementById("eval-cv-rmse").textContent =
       `${lasso.cv_rmse_log_mean.toFixed(3)} ± ${lasso.cv_rmse_log_std.toFixed(3)}`;
     document.getElementById("eval-model").textContent = `TN1 Lasso · ${formatCount(evaluation.rows)} tin`;
-    document.getElementById("eval-validation-period").textContent = evaluation.period;
+    renderPeriod("eval-validation-period", evaluation.period);
     renderActualPredicted(evaluation.actual_predicted_deciles);
 
     const regions = document.getElementById("region-error-body");
-    regions.replaceChildren();
-    evaluation.mae_by_province.forEach((row) => {
-      const tr = document.createElement("tr");
-      [row.name, formatCount(row.rows), Number(row.mae_log).toFixed(3), formatMoney(row.mae_vnd)]
-        .forEach((value) => {
-          const td = document.createElement("td");
-          td.textContent = value;
-          tr.appendChild(td);
-        });
-      regions.appendChild(tr);
-    });
+    regions.replaceChildren(...evaluation.mae_by_province.map((row) =>
+      tableRow(row.name, [formatCount(row.rows), Number(row.mae_log).toFixed(3), formatMoney(row.mae_vnd)])
+    ));
 
     const models = document.getElementById("model-compare-body");
-    models.replaceChildren();
-    evaluation.model_metrics.forEach((row) => {
-      const tr = document.createElement("tr");
-      if (row.name === "TN1 Lasso") tr.className = "selected-model";
-      [row.name, row.val_rmse_log.toFixed(3), row.val_mae_log.toFixed(3), row.val_r2_log.toFixed(3),
+    models.replaceChildren(...evaluation.model_metrics.map((row) => {
+      const selected = row.name === "TN1 Lasso";
+      const tr = tableRow(selected ? `${row.name} (đã chọn)` : row.name, [
+        row.val_rmse_log.toFixed(3), row.val_mae_log.toFixed(3), row.val_r2_log.toFixed(3),
         `${row.val_mape_pct.toFixed(1)}%`,
         `${row.cv_rmse_log_mean.toFixed(3)} ± ${row.cv_rmse_log_std.toFixed(3)}`,
         `${row.cv_mae_log_mean.toFixed(3)} ± ${row.cv_mae_log_std.toFixed(3)}`,
-        row.weighted_score.toFixed(2)]
-        .forEach((value) => {
-          const td = document.createElement("td");
-          td.textContent = value;
-          tr.appendChild(td);
-        });
-      models.appendChild(tr);
-    });
+        row.weighted_score.toFixed(2),
+      ]);
+      tr.classList.toggle("selected-model", selected);
+      return tr;
+    }));
     document.getElementById("evaluation-source").textContent =
       `Validation: ${evaluation.period}, ${formatCount(evaluation.rows)} tin. So sánh mô hình dựa trên validation và 5 fold CV; không sử dụng test.`;
   }
 
   function setupNavigation() {
-    const buttons = [...document.querySelectorAll("[data-page-target]")];
-    buttons.forEach((button) => button.addEventListener("click", () => {
-      const target = button.dataset.pageTarget;
-      buttons.forEach((item) => {
-        const active = item === button;
-        item.classList.toggle("active", active);
-        item.setAttribute("aria-current", active ? "page" : "false");
-      });
-      document.querySelectorAll(".app-page").forEach((page) => {
-        page.hidden = page.id !== `page-${target}`;
-      });
-    }));
+    const links = [...document.querySelectorAll("[data-page-target]")];
+    const pages = [...document.querySelectorAll(".app-page")];
+
+    function showPage(moveFocus) {
+      const link = links.find((item) => item.hash === window.location.hash);
+      if (!link && window.location.hash && moveFocus) return;
+      const activeLink = link || links[0];
+      const activePage = document.getElementById(`page-${activeLink.dataset.pageTarget}`);
+      const changed = activePage.hidden;
+      for (const item of links) {
+        if (item === activeLink) item.setAttribute("aria-current", "page");
+        else item.removeAttribute("aria-current");
+      }
+      for (const page of pages) page.hidden = page !== activePage;
+      if (moveFocus && changed) {
+        window.scrollTo(0, 0);
+        activePage.querySelector("h1").focus({ preventScroll: true });
+      }
+    }
+
+    window.addEventListener("hashchange", () => showPage(true));
+    showPage(false);
   }
 
   async function loadDashboard() {
@@ -349,9 +438,7 @@
         throw new Error(`HTTP ${res.status}`);
       }
       const meta = await res.json();
-      modelAvailable = Boolean(meta.model_available);
-
-      if (!modelAvailable) {
+      if (!meta.model_available) {
         modelBanner.textContent =
           meta.model_error || "Không thể tải mô hình dự đoán. Vui lòng kiểm tra artifact của dự án.";
         modelBanner.hidden = false;
@@ -366,7 +453,6 @@
       populateDatalist("district-options", cats.district_name || []);
       populateDatalist("ward-options", cats.ward_name || []);
     } catch (_err) {
-      modelAvailable = false;
       modelBanner.textContent =
         "Không thể kết nối tới máy chủ để tải thông tin mô hình. Vui lòng tải lại trang hoặc kiểm tra máy chủ Python.";
       modelBanner.hidden = false;
@@ -436,8 +522,13 @@
   ALL_FIELDS.forEach((field) => {
     const el = document.getElementById(field);
     if (!el) return;
-    el.addEventListener("input", () => setFieldError(field, ""));
-    el.addEventListener("change", () => setFieldError(field, ""));
+    const clearError = () => {
+      setFieldError(field, "");
+      formErrorList.querySelector(`[data-field="${field}"]`)?.remove();
+      formErrors.hidden = !formErrorList.childElementCount;
+    };
+    el.addEventListener("input", clearError);
+    el.addEventListener("change", clearError);
   });
 
   form.addEventListener("submit", async (event) => {
@@ -446,14 +537,8 @@
 
     clearAllFieldErrors();
     const { payload, errors } = collectAndValidate();
-    const errorEntries = Object.entries(errors);
-    if (errorEntries.length > 0) {
-      errorEntries.forEach(([field, message]) => setFieldError(field, message));
-      const firstInvalid = document.getElementById(errorEntries[0][0]);
-      if (firstInvalid) firstInvalid.focus();
-      showResultError("Vui lòng sửa các trường được đánh dấu lỗi trước khi dự đoán.");
-      return;
-    }
+    showEmptyResult();
+    if (showFormErrors(errors)) return;
 
     setSubmitting(true);
     try {
@@ -465,15 +550,9 @@
       const data = await response.json();
 
       if (!response.ok || !data.ok) {
-        if (data.field_errors && typeof data.field_errors === "object") {
-          const serverErrors = Object.entries(data.field_errors);
-          serverErrors.forEach(([field, message]) => setFieldError(field, message));
-          if (serverErrors.length > 0) {
-            const firstInvalid = document.getElementById(serverErrors[0][0]);
-            if (firstInvalid) firstInvalid.focus();
-          }
+        if (!showFormErrors(data.field_errors || {})) {
+          showResultError(data.error || "Không thể dự đoán giá. Vui lòng thử lại.");
         }
-        showResultError(data.error || "Không thể dự đoán giá. Vui lòng thử lại.");
         return;
       }
 
@@ -490,7 +569,7 @@
   resetBtn.addEventListener("click", () => {
     if (isSubmitting) return;
     form.reset();
-    document.getElementById("estimate_year").value = "2026";
+    document.getElementById("property-details").open = false;
     clearAllFieldErrors();
     showEmptyResult();
     document.getElementById("area").focus();

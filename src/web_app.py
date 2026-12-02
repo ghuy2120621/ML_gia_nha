@@ -44,6 +44,7 @@ STATIC_ROUTES: dict[str, tuple[str, str]] = {
     "/index.html": ("index.html", "text/html; charset=utf-8"),
     "/styles.css": ("styles.css", "text/css; charset=utf-8"),
     "/app.js": ("app.js", "application/javascript; charset=utf-8"),
+    "/market-neighborhood.webp": ("market-neighborhood.webp", "image/webp"),
     "/dashboard_data.json": ("dashboard_data.json", "application/json; charset=utf-8"),
 }
 

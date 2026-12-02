@@ -128,6 +128,13 @@ class WebHandlerTest(unittest.TestCase):
         self.assertEqual(status_js, HTTPStatus.OK)
         self.assertIn("javascript", headers_js.get("content-type", ""))
 
+        status_image, headers_image, image_body = _invoke_handler(
+            "GET", "/market-neighborhood.webp", self.service
+        )
+        self.assertEqual(status_image, HTTPStatus.OK)
+        self.assertEqual(headers_image.get("content-type"), "image/webp")
+        self.assertEqual(image_body[8:12], b"WEBP")
+
         status_dashboard, _, dashboard_body = _invoke_handler(
             "GET", "/dashboard_data.json", self.service
         )

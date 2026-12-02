@@ -7,55 +7,74 @@
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
+  <a class="skip-link" href="#main">Đến nội dung chính</a>
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="icon-home" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v9H3zM9 20v-6h6v6"/></symbol>
+    <symbol id="icon-market" viewBox="0 0 24 24"><path d="M3 3v17h18M8 15v-3m5 3V8m5 7V5"/></symbol>
+    <symbol id="icon-calculator" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8m-8 4h1m6 0h1m-8 4h1m6 0h1m-8 3h1m6 0h1"/></symbol>
+    <symbol id="icon-evaluation" viewBox="0 0 24 24"><path d="M4 18V6m0 12h16m-13-4 4-5 4 2 5-6"/></symbol>
+    <symbol id="icon-data" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="7" ry="3"/><path d="M5 5v14c0 1.7 3.1 3 7 3s7-1.3 7-3V5M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></symbol>
+    <symbol id="icon-list" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6m-6 4h6m-6 4h4"/></symbol>
+    <symbol id="icon-pin" viewBox="0 0 24 24"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2"/></symbol>
+    <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4 4"/></symbol>
+    <symbol id="icon-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  </svg>
   <div class="page-shell">
     <header class="page-header">
-      <div class="brand-row">
-        <div>
-          <p class="eyebrow">MÔ HÌNH LASSO · TÀI SẢN NHÀ RIÊNG</p>
-          <h1>Nhà Việt Nam</h1>
-        </div>
-      </div>
+      <a href="#thi-truong" class="brand">
+        <span class="brand-icon"><svg class="icon" aria-hidden="true"><use href="#icon-home"/></svg></span>
+        <span>Nhà Việt Nam<small>Phân tích giá nhà riêng</small></span>
+      </a>
       <nav class="page-nav" aria-label="Điều hướng chính">
-        <button class="nav-button active" type="button" data-page-target="market">Tổng quan thị trường</button>
-        <button class="nav-button" type="button" data-page-target="predict">Dự đoán giá</button>
-        <button class="nav-button" type="button" data-page-target="evaluation">Đánh giá mô hình</button>
+        <a class="nav-link" href="#thi-truong" data-page-target="market" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#icon-market"/></svg>Thị trường</a>
+        <a class="nav-link" href="#du-doan" data-page-target="predict"><svg class="icon" aria-hidden="true"><use href="#icon-calculator"/></svg>Dự đoán giá</a>
+        <a class="nav-link" href="#danh-gia" data-page-target="evaluation"><svg class="icon" aria-hidden="true"><use href="#icon-evaluation"/></svg>Đánh giá mô hình</a>
       </nav>
+      <a class="dataset" href="https://huggingface.co/datasets/tinixai/vietnam-real-estates">
+        <span class="dataset-icon"><svg class="icon" aria-hidden="true"><use href="#icon-data"/></svg></span>
+        <span><strong>Nguồn dữ liệu</strong><small>Vietnam Real Estates</small></span>
+      </a>
     </header>
 
-    <div id="model-banner" class="alert alert-error" role="alert" hidden></div>
-
-    <main class="main-content">
+    <main id="main" class="main-content" tabindex="-1">
       <section id="page-market" class="app-page" aria-labelledby="market-heading">
-        <div class="page-intro">
-          <p class="eyebrow">TỔNG QUAN</p>
-          <h2 id="market-heading">Giá niêm yết theo địa phương</h2>
-          <p class="subtitle">So sánh trung vị giá đăng bán của nhà riêng trong dữ liệu dự án.</p>
+        <div class="page-intro market-hero">
+          <p class="eyebrow">Tổng quan thị trường</p>
+          <h1 id="market-heading" tabindex="-1">Giá nhà riêng<br>tại Việt Nam</h1>
+          <p class="subtitle">Khám phá trung vị giá niêm yết theo tỉnh, thành và ước tính giá cho một căn nhà.</p>
+          <a class="btn hero-button" href="#du-doan">Dự đoán giá nhà <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
         </div>
         <div id="market-error" class="alert alert-error" role="alert" hidden></div>
         <div class="summary-grid">
-          <article class="summary-card"><p>Tin nhà có giá hợp lệ</p><strong id="market-total">—</strong><span id="market-period">—</span></article>
-          <article class="summary-card"><p>Địa phương có dữ liệu</p><strong id="market-province-count">—</strong><span>Tỉnh/thành</span></article>
-          <article class="summary-card summary-highlight"><p>Trung vị giá niêm yết cao nhất</p><strong id="market-highest-price">—</strong><span id="market-highest-name">—</span></article>
+          <article class="summary-card"><span class="metric-icon"><svg class="icon" aria-hidden="true"><use href="#icon-list"/></svg></span><p>Tin nhà có giá hợp lệ</p><strong id="market-total">—</strong><span id="market-period">—</span></article>
+          <article class="summary-card"><span class="metric-icon"><svg class="icon" aria-hidden="true"><use href="#icon-pin"/></svg></span><p>Tỉnh/thành có dữ liệu</p><strong id="market-province-count">—</strong><span>Theo địa danh trong dữ liệu</span></article>
+          <article class="summary-card summary-highlight"><span class="metric-icon"><svg class="icon" aria-hidden="true"><use href="#icon-evaluation"/></svg></span><p>Trung vị giá niêm yết cao nhất</p><strong id="market-highest-price">—</strong><span id="market-highest-name">—</span></article>
         </div>
         <div class="dashboard-grid market-grid">
           <section class="panel chart-panel" aria-labelledby="city-chart-heading">
-            <div class="panel-heading"><div><p class="eyebrow">SO SÁNH ĐỊA PHƯƠNG</p><h3 id="city-chart-heading">Trung vị giá niêm yết / m²</h3></div><span class="chart-note">Top 10</span></div>
-            <p class="panel-note">Trung vị giảm ảnh hưởng của một số tin có giá cực lớn.</p>
-            <svg id="market-chart" class="chart" role="img" aria-label="Biểu đồ trung vị giá niêm yết theo mét vuông của mười địa phương"></svg>
+            <div class="panel-heading"><h2 id="city-chart-heading">Trung vị giá niêm yết / m²</h2><span class="chart-note">Top 10</span></div>
+            <p class="panel-note">Xếp theo giá niêm yết trung vị trên mỗi mét vuông.</p>
+            <ol id="market-chart" class="bar-chart" aria-labelledby="city-chart-heading"></ol>
           </section>
           <section class="panel table-panel" aria-labelledby="market-table-heading">
-            <div class="panel-heading"><div><p class="eyebrow">BẢNG CHI TIẾT</p><h3 id="market-table-heading">Các tỉnh/thành</h3></div></div>
-            <div class="table-scroll"><table><thead><tr><th>Địa phương</th><th>Số tin</th><th>Trung vị giá</th><th>Trung vị / m²</th></tr></thead><tbody id="market-table-body"></tbody></table></div>
+            <div class="panel-heading"><h2 id="market-table-heading">Giá theo tỉnh/thành</h2><span id="market-table-count" class="chart-note" role="status"></span></div>
+            <label class="search-field">
+              <svg class="icon" aria-hidden="true"><use href="#icon-search"/></svg>
+              <span class="sr-only">Tìm tỉnh hoặc thành phố</span>
+              <input id="market-search" type="search" placeholder="Tìm tỉnh/thành…" disabled>
+            </label>
+            <div id="market-table-scroll" class="table-scroll" role="region" tabindex="0" aria-labelledby="market-table-heading"><table><thead><tr><th scope="col">Địa phương</th><th scope="col">Số tin</th><th scope="col">Trung vị giá</th><th scope="col">Trung vị / m²</th></tr></thead><tbody id="market-table-body"></tbody></table></div>
+            <p id="market-no-results" class="table-empty" hidden>Không tìm thấy tỉnh/thành phù hợp.</p>
           </section>
         </div>
-        <p id="market-source" class="source-note"></p>
+        <p class="source-note">Nguồn: <a href="https://huggingface.co/datasets/tinixai/vietnam-real-estates">Vietnam Real Estates</a>. <span id="market-source"></span></p>
       </section>
 
       <section id="page-evaluation" class="app-page" aria-labelledby="evaluation-heading" hidden>
         <div class="page-intro">
-          <p class="eyebrow">KIỂM ĐỊNH</p>
-          <h2 id="evaluation-heading">Đánh giá mô hình</h2>
-          <p class="subtitle">Chỉ hiển thị validation và time-series CV; tập test cũ không được mở lại.</p>
+          <h1 id="evaluation-heading" tabindex="-1">Đánh giá mô hình</h1>
+          <p class="subtitle">Theo dõi sai số dự đoán trên tập validation và kết quả kiểm định chéo theo thời gian.</p>
         </div>
         <div id="evaluation-error" class="alert alert-error" role="alert" hidden></div>
         <div class="summary-grid evaluation-summary">
@@ -65,277 +84,292 @@
           <article class="summary-card"><p>CV RMSE · log</p><strong id="eval-cv-rmse">—</strong><span>Trung bình ± độ lệch chuẩn</span></article>
         </div>
         <section class="panel evaluation-chart-panel" aria-labelledby="actual-predicted-heading">
-          <div class="panel-heading"><div><p class="eyebrow">LASSO · VALIDATION</p><h3 id="actual-predicted-heading">Giá thực tế và giá dự đoán</h3></div><span class="chart-note">10 nhóm theo giá thực</span></div>
-          <p class="panel-note">Mỗi điểm là trung vị của một nhóm giá; đường chéo là trường hợp dự đoán khớp với giá thực.</p>
-          <svg id="actual-predicted-chart" class="chart actual-chart" role="img" aria-label="So sánh trung vị giá thực tế và dự đoán theo mười nhóm giá"></svg>
-          <div class="table-scroll compact-table"><table><thead><tr><th>Nhóm giá thực</th><th>Số tin</th><th>Trung vị thực tế</th><th>Trung vị dự đoán</th></tr></thead><tbody id="actual-predicted-body"></tbody></table></div>
+          <div class="panel-heading"><h2 id="actual-predicted-heading">Giá niêm yết và giá dự đoán</h2><span class="chart-note">Lasso · Validation</span></div>
+          <p class="panel-note">Mỗi điểm là trung vị của một trong 10 nhóm giá niêm yết. Đường chéo biểu thị dự đoán khớp với giá niêm yết.</p>
+          <div class="evaluation-chart-layout">
+            <div class="plot">
+              <p class="plot-axis">Giá dự đoán · thang log</p>
+              <svg id="actual-predicted-chart" class="chart actual-chart" role="img" aria-label="So sánh trung vị giá niêm yết và dự đoán theo mười nhóm giá"></svg>
+              <p class="plot-axis plot-axis-horizontal">Giá niêm yết · thang log</p>
+            </div>
+            <div class="table-scroll compact-table" role="region" tabindex="0" aria-label="Trung vị theo nhóm giá"><table><thead><tr><th scope="col">Nhóm giá</th><th scope="col">Số tin</th><th scope="col">Niêm yết</th><th scope="col">Dự đoán</th></tr></thead><tbody id="actual-predicted-body"></tbody></table></div>
+          </div>
         </section>
         <div class="dashboard-grid evaluation-grid">
-          <section class="panel table-panel" aria-labelledby="region-error-heading">
-            <div class="panel-heading"><div><p class="eyebrow">VALIDATION</p><h3 id="region-error-heading">Sai số theo tỉnh/thành</h3></div></div>
-            <p class="panel-note">Xếp theo MAE log; số tin giúp đặt sai số vào đúng ngữ cảnh.</p>
-            <div class="table-scroll"><table><thead><tr><th>Địa phương</th><th>Số tin</th><th>MAE log</th><th>MAE VND</th></tr></thead><tbody id="region-error-body"></tbody></table></div>
-          </section>
           <section class="panel table-panel" aria-labelledby="model-compare-heading">
-            <div class="panel-heading"><div><p class="eyebrow">VALIDATION + CV</p><h3 id="model-compare-heading">So sánh mô hình</h3></div></div>
+            <div class="panel-heading"><h2 id="model-compare-heading">So sánh mô hình</h2></div>
             <p class="panel-note">Sai số trên thang log ở validation và trung bình ± độ lệch chuẩn của 5 fold.</p>
-            <div class="table-scroll"><table><thead><tr><th>Mô hình</th><th>RMSE val · log</th><th>MAE val · log</th><th>R² val · log</th><th>MAPE val</th><th>RMSE CV · log</th><th>MAE CV · log</th><th>Điểm</th></tr></thead><tbody id="model-compare-body"></tbody></table></div>
+            <div class="table-scroll" role="region" tabindex="0" aria-labelledby="model-compare-heading"><table><thead><tr><th scope="col">Mô hình</th><th scope="col">RMSE val · log</th><th scope="col">MAE val · log</th><th scope="col">R² val · log</th><th scope="col">MAPE val</th><th scope="col">RMSE CV · log</th><th scope="col">MAE CV · log</th><th scope="col">Điểm</th></tr></thead><tbody id="model-compare-body"></tbody></table></div>
+          </section>
+          <section class="panel table-panel" aria-labelledby="region-error-heading">
+            <div class="panel-heading"><h2 id="region-error-heading">Sai số theo tỉnh/thành</h2></div>
+            <p class="panel-note">Xếp theo MAE log trên tập validation.</p>
+            <div class="table-scroll compact-table" role="region" tabindex="0" aria-labelledby="region-error-heading"><table><thead><tr><th scope="col">Địa phương</th><th scope="col">Số tin</th><th scope="col">MAE log</th><th scope="col">MAE VND</th></tr></thead><tbody id="region-error-body"></tbody></table></div>
           </section>
         </div>
         <p id="evaluation-source" class="source-note"></p>
       </section>
 
-      <section id="page-predict" class="app-page workspace-grid" aria-label="Dự đoán giá nhà" hidden>
-      <section class="panel form-panel" aria-labelledby="form-heading">
-        <h2 id="form-heading" class="sr-only">Biểu mẫu nhập thông tin căn nhà</h2>
+      <section id="page-predict" class="app-page" aria-labelledby="predict-heading" hidden>
+        <div class="page-intro">
+          <h1 id="predict-heading" tabindex="-1">Dự đoán giá nhà</h1>
+          <p class="subtitle">Ước tính giá niêm yết năm 2026 từ diện tích, vị trí và đặc điểm căn nhà.</p>
+        </div>
+        <div id="model-banner" class="alert alert-error" role="alert" hidden></div>
+        <div class="workspace-grid">
+          <section class="panel form-panel" aria-labelledby="form-heading">
+            <h2 id="form-heading">Thông tin căn nhà</h2>
 
-        <form id="predict-form" novalidate>
-          <!-- Nhóm 1: Thông tin bắt buộc -->
-          <fieldset class="field-group">
-            <legend class="group-title">Thông tin dự đoán</legend>
-            <div class="fields-grid">
-              <div class="field">
-                <label for="area">
-                  Diện tích <span class="unit">(m²)</span>
-                  <span class="required-mark" aria-hidden="true">*</span>
-                </label>
-                <input
-                  id="area"
-                  name="area"
-                  type="number"
-                  step="any"
-                  min="0"
-                  inputmode="decimal"
-                  placeholder="VD: 80"
-                  required
-                  aria-required="true"
-                  aria-describedby="error-area"
-                >
-                <p id="error-area" class="field-error" role="alert" hidden></p>
+            <form id="predict-form" novalidate>
+              <div id="form-errors" class="alert alert-error" tabindex="-1" aria-labelledby="form-errors-heading" hidden>
+                <h3 id="form-errors-heading">Kiểm tra lại thông tin</h3>
+                <ul id="form-error-list"></ul>
               </div>
+              <fieldset class="field-group">
+                <legend class="sr-only">Diện tích và năm ước tính</legend>
+                <div class="fields-grid">
+                  <div class="field">
+                    <label for="area">
+                      Diện tích <span class="unit">(m²)</span>
+                      <span class="required-mark" aria-hidden="true">*</span>
+                    </label>
+                    <input
+                      id="area"
+                      name="area"
+                      type="number"
+                      step="any"
+                      min="0"
+                      inputmode="decimal"
+                      placeholder="Ví dụ: 80"
+                      required
+                      aria-required="true"
+                      aria-describedby="error-area"
+                    >
+                    <p id="error-area" class="field-error" role="alert" hidden></p>
+                  </div>
 
-              <div class="field">
-                <label for="estimate_year">Năm ước tính</label>
-                <input id="estimate_year" name="estimate_year" type="text" value="2026" readonly>
-              </div>
-            </div>
-          </fieldset>
+                  <div class="field">
+                    <label for="estimate_year">Năm ước tính</label>
+                    <input id="estimate_year" name="estimate_year" type="text" value="2026" readonly>
+                  </div>
+                </div>
+              </fieldset>
 
-          <hr class="section-divider">
+              <hr class="section-divider">
 
-          <!-- Nhóm 2: Thông tin căn nhà -->
-          <fieldset class="field-group">
-            <legend class="group-title">Thông tin căn nhà</legend>
-            <p class="group-note">Các trường tùy chọn — có thể để trống nếu chưa có thông tin.</p>
-
-            <div class="fields-grid">
-              <div class="field">
-                <label for="floor_count">Số tầng <span class="unit">(tầng)</span></label>
-                <input
-                  id="floor_count"
-                  name="floor_count"
-                  type="number"
-                  step="any"
-                  min="0"
-                  inputmode="decimal"
-                  placeholder="VD: 3"
-                  aria-describedby="error-floor_count"
-                >
-                <p id="error-floor_count" class="field-error" role="alert" hidden></p>
-              </div>
-
-              <div class="field">
-                <label for="bedroom_count">Số phòng ngủ <span class="unit">(phòng)</span></label>
-                <input
-                  id="bedroom_count"
-                  name="bedroom_count"
-                  type="number"
-                  step="any"
-                  min="0"
-                  inputmode="decimal"
-                  placeholder="VD: 4"
-                  aria-describedby="error-bedroom_count"
-                >
-                <p id="error-bedroom_count" class="field-error" role="alert" hidden></p>
-              </div>
-
-              <div class="field">
-                <label for="bathroom_count">Số phòng tắm <span class="unit">(phòng)</span></label>
-                <input
-                  id="bathroom_count"
-                  name="bathroom_count"
-                  type="number"
-                  step="any"
-                  min="0"
-                  inputmode="decimal"
-                  placeholder="VD: 3"
-                  aria-describedby="error-bathroom_count"
-                >
-                <p id="error-bathroom_count" class="field-error" role="alert" hidden></p>
-              </div>
-
-              <div class="field">
-                <label for="frontage_width">Chiều rộng mặt tiền <span class="unit">(m)</span></label>
-                <input
-                  id="frontage_width"
-                  name="frontage_width"
-                  type="number"
-                  step="any"
-                  min="0"
-                  inputmode="decimal"
-                  placeholder="VD: 4.5"
-                  aria-describedby="error-frontage_width"
-                >
-                <p id="error-frontage_width" class="field-error" role="alert" hidden></p>
-              </div>
-
-              <div class="field">
-                <label for="house_depth">Chiều sâu nhà <span class="unit">(m)</span></label>
-                <input
-                  id="house_depth"
-                  name="house_depth"
-                  type="number"
-                  step="any"
-                  min="0"
-                  inputmode="decimal"
-                  placeholder="VD: 20"
-                  aria-describedby="error-house_depth"
-                >
-                <p id="error-house_depth" class="field-error" role="alert" hidden></p>
-              </div>
-
-              <div class="field">
-                <label for="road_width">Độ rộng đường trước nhà <span class="unit">(m)</span></label>
-                <input
-                  id="road_width"
-                  name="road_width"
-                  type="number"
-                  step="any"
-                  min="0"
-                  inputmode="decimal"
-                  placeholder="VD: 6"
-                  aria-describedby="error-road_width"
-                >
-                <p id="error-road_width" class="field-error" role="alert" hidden></p>
-              </div>
-            </div>
-          </fieldset>
-
-          <hr class="section-divider">
-
-          <!-- Nhóm 3: Vị trí và hướng -->
-          <fieldset class="field-group">
-            <legend class="group-title">Vị trí và hướng</legend>
-            <p class="group-note">
-              Các trường tùy chọn — có thể để trống. Gợi ý địa danh được lấy từ từ điển mô hình hiện có.
-            </p>
-
-            <div class="fields-grid">
-              <div class="field">
-                <label for="province_name">Tỉnh/thành phố</label>
-                <select id="province_name" name="province_name" aria-describedby="error-province_name">
-                  <option value="">— Không chọn (để trống) —</option>
-                </select>
-                <p id="error-province_name" class="field-error" role="alert" hidden></p>
-              </div>
-
-              <div class="field">
-                <label for="district_name">Quận/huyện</label>
-                <input
-                  id="district_name"
-                  name="district_name"
-                  type="text"
-                  list="district-options"
-                  autocomplete="off"
-                  placeholder="VD: 1, Ba Đình, Hải Châu"
-                  aria-describedby="hint-district_name error-district_name"
-                >
-                <datalist id="district-options"></datalist>
-                <p id="hint-district_name" class="field-hint">
-                  Nhập tên ngắn như trong tin đăng (ví dụ: 1, Cầu Giấy).
+              <fieldset class="field-group">
+                <legend class="group-title">Vị trí căn nhà <span class="optional-label">Tùy chọn</span></legend>
+                <p class="group-note">
+                  Dùng tên địa danh trong tin đăng để so sánh với các căn nhà cùng khu vực.
                 </p>
-                <p id="error-district_name" class="field-error" role="alert" hidden></p>
+
+                <div class="fields-grid">
+                  <div class="field">
+                    <label for="province_name">Tỉnh/thành phố</label>
+                    <select id="province_name" name="province_name" aria-describedby="error-province_name">
+                      <option value="">Chọn tỉnh/thành</option>
+                    </select>
+                    <p id="error-province_name" class="field-error" role="alert" hidden></p>
+                  </div>
+
+                  <div class="field">
+                    <label for="district_name">Quận/huyện</label>
+                    <input
+                      id="district_name"
+                      name="district_name"
+                      type="text"
+                      list="district-options"
+                      autocomplete="off"
+                      placeholder="VD: 1, Ba Đình, Hải Châu"
+                      aria-describedby="hint-district_name error-district_name"
+                    >
+                    <datalist id="district-options"></datalist>
+                    <p id="hint-district_name" class="field-hint">
+                      Nhập tên ngắn như trong tin đăng (ví dụ: 1, Cầu Giấy).
+                    </p>
+                    <p id="error-district_name" class="field-error" role="alert" hidden></p>
+                  </div>
+
+                  <div class="field">
+                    <label for="ward_name">Phường/xã</label>
+                    <input
+                      id="ward_name"
+                      name="ward_name"
+                      type="text"
+                      list="ward-options"
+                      autocomplete="off"
+                      placeholder="VD: Bến Nghé, Dịch Vọng"
+                      aria-describedby="error-ward_name"
+                    >
+                    <datalist id="ward-options"></datalist>
+                    <p id="error-ward_name" class="field-error" role="alert" hidden></p>
+                  </div>
+                </div>
+              </fieldset>
+
+              <hr class="section-divider">
+
+              <details id="property-details" class="optional-details">
+                <summary>Thông tin bổ sung <span class="optional-label">Tùy chọn</span><svg class="icon" aria-hidden="true"><use href="#icon-chevron"/></svg></summary>
+                <fieldset class="field-group">
+                  <legend class="group-title">Đặc điểm căn nhà</legend>
+
+                  <div class="fields-grid">
+                    <div class="field">
+                      <label for="floor_count">Số tầng <span class="unit">(tầng)</span></label>
+                      <input
+                        id="floor_count"
+                        name="floor_count"
+                        type="number"
+                        step="any"
+                        min="0"
+                        inputmode="decimal"
+                        placeholder="VD: 3"
+                        aria-describedby="error-floor_count"
+                      >
+                      <p id="error-floor_count" class="field-error" role="alert" hidden></p>
+                    </div>
+
+                    <div class="field">
+                      <label for="bedroom_count">Số phòng ngủ <span class="unit">(phòng)</span></label>
+                      <input
+                        id="bedroom_count"
+                        name="bedroom_count"
+                        type="number"
+                        step="any"
+                        min="0"
+                        inputmode="decimal"
+                        placeholder="VD: 4"
+                        aria-describedby="error-bedroom_count"
+                      >
+                      <p id="error-bedroom_count" class="field-error" role="alert" hidden></p>
+                    </div>
+
+                    <div class="field">
+                      <label for="bathroom_count">Số phòng tắm <span class="unit">(phòng)</span></label>
+                      <input
+                        id="bathroom_count"
+                        name="bathroom_count"
+                        type="number"
+                        step="any"
+                        min="0"
+                        inputmode="decimal"
+                        placeholder="VD: 3"
+                        aria-describedby="error-bathroom_count"
+                      >
+                      <p id="error-bathroom_count" class="field-error" role="alert" hidden></p>
+                    </div>
+
+                    <div class="field">
+                      <label for="frontage_width">Chiều rộng mặt tiền <span class="unit">(m)</span></label>
+                      <input
+                        id="frontage_width"
+                        name="frontage_width"
+                        type="number"
+                        step="any"
+                        min="0"
+                        inputmode="decimal"
+                        placeholder="VD: 4.5"
+                        aria-describedby="error-frontage_width"
+                      >
+                      <p id="error-frontage_width" class="field-error" role="alert" hidden></p>
+                    </div>
+
+                    <div class="field">
+                      <label for="house_depth">Chiều sâu nhà <span class="unit">(m)</span></label>
+                      <input
+                        id="house_depth"
+                        name="house_depth"
+                        type="number"
+                        step="any"
+                        min="0"
+                        inputmode="decimal"
+                        placeholder="VD: 20"
+                        aria-describedby="error-house_depth"
+                      >
+                      <p id="error-house_depth" class="field-error" role="alert" hidden></p>
+                    </div>
+
+                    <div class="field">
+                      <label for="road_width">Độ rộng đường trước nhà <span class="unit">(m)</span></label>
+                      <input
+                        id="road_width"
+                        name="road_width"
+                        type="number"
+                        step="any"
+                        min="0"
+                        inputmode="decimal"
+                        placeholder="VD: 6"
+                        aria-describedby="error-road_width"
+                      >
+                      <p id="error-road_width" class="field-error" role="alert" hidden></p>
+                    </div>
+                    <div class="field">
+                      <label for="house_direction">Hướng nhà</label>
+                      <select id="house_direction" name="house_direction" aria-describedby="error-house_direction">
+                        <option value="">Chọn hướng nhà</option>
+                      </select>
+                      <p id="error-house_direction" class="field-error" role="alert" hidden></p>
+                    </div>
+
+                    <div class="field">
+                      <label for="balcony_direction">Hướng ban công</label>
+                      <select id="balcony_direction" name="balcony_direction" aria-describedby="error-balcony_direction">
+                        <option value="">Chọn hướng ban công</option>
+                      </select>
+                      <p id="error-balcony_direction" class="field-error" role="alert" hidden></p>
+                    </div>
+                  </div>
+                </fieldset>
+
+              </details>
+
+              <div class="form-actions">
+                <button id="submit-btn" type="submit" class="btn btn-primary">
+                  <span class="btn-spinner" aria-hidden="true" hidden></span>
+                  <span class="btn-label">Dự đoán giá</span>
+                </button>
+                <button id="reset-btn" type="button" class="btn btn-secondary">
+                  Xóa thông tin
+                </button>
               </div>
-
-              <div class="field">
-                <label for="ward_name">Phường/xã</label>
-                <input
-                  id="ward_name"
-                  name="ward_name"
-                  type="text"
-                  list="ward-options"
-                  autocomplete="off"
-                  placeholder="VD: Bến Nghé, Dịch Vọng"
-                  aria-describedby="error-ward_name"
-                >
-                <datalist id="ward-options"></datalist>
-                <p id="error-ward_name" class="field-error" role="alert" hidden></p>
-              </div>
-
-              <div class="field">
-                <label for="house_direction">Hướng nhà</label>
-                <select id="house_direction" name="house_direction" aria-describedby="error-house_direction">
-                  <option value="">— Không chọn (để trống) —</option>
-                </select>
-                <p id="error-house_direction" class="field-error" role="alert" hidden></p>
-              </div>
-
-              <div class="field">
-                <label for="balcony_direction">Hướng ban công</label>
-                <select id="balcony_direction" name="balcony_direction" aria-describedby="error-balcony_direction">
-                  <option value="">— Không chọn (để trống) —</option>
-                </select>
-                <p id="error-balcony_direction" class="field-error" role="alert" hidden></p>
-              </div>
-            </div>
-          </fieldset>
-
-          <div class="form-actions">
-            <button id="submit-btn" type="submit" class="btn btn-primary">
-              <span class="btn-spinner" aria-hidden="true" hidden></span>
-              <span class="btn-label">Dự đoán giá</span>
-            </button>
-            <button id="reset-btn" type="button" class="btn btn-secondary">
-              Xóa form
-            </button>
-          </div>
-        </form>
-      </section>
-
-      <aside class="panel result-panel" aria-labelledby="result-heading" aria-live="polite">
-        <h2 id="result-heading" class="group-title">Kết quả dự đoán</h2>
-
-        <div id="result-empty" class="result-empty">
-          <p>
-            Điền <strong>Diện tích</strong> và các thông tin căn nhà bạn biết, sau đó nhấn
-            <strong>Dự đoán giá</strong> để nhận giá niêm yết ước tính từ mô hình.
-          </p>
-          <p class="muted-note">
-            Những thông tin tùy chọn để trống sẽ được pipeline tự động điền theo thống kê đã học lúc huấn luyện.
-          </p>
-        </div>
-
-        <div id="result-error" class="alert alert-error" role="alert" hidden></div>
-
-        <div id="result-content" class="result-content" hidden>
-          <p class="result-label">Giá niêm yết ước tính</p>
-          <p id="result-short" class="result-value"></p>
-          <p id="result-exact" class="result-exact"></p>
-          <p id="result-location" class="result-location"></p>
-
-          <section class="price-guidance" aria-labelledby="guidance-heading">
-            <h3 id="guidance-heading">So sánh với tin tương tự</h3>
-            <div id="local-reference" class="local-reference"></div>
-            <p id="similar-scope" class="field-hint"></p>
-            <div id="similar-areas" class="suggestion-list"></div>
-            <p id="similar-empty" class="field-hint" hidden></p>
+            </form>
           </section>
+
+          <aside class="panel result-panel" aria-labelledby="result-heading">
+            <div class="result-header">
+              <span class="result-icon"><svg class="icon" aria-hidden="true"><use href="#icon-calculator"/></svg></span>
+              <h2 id="result-heading" tabindex="-1">Kết quả dự đoán</h2>
+            </div>
+
+            <div id="result-empty" class="result-empty">
+              <p>Nhập diện tích và chọn <strong>Dự đoán giá</strong> để xem giá niêm yết ước tính.</p>
+            </div>
+
+            <div id="result-error" class="alert alert-error" role="alert" hidden></div>
+
+            <div id="result-content" class="result-content" hidden>
+              <div class="result-price" aria-live="polite">
+                <p class="result-label">Giá niêm yết ước tính</p>
+                <p id="result-short" class="result-value"></p>
+                <p id="result-exact" class="result-exact"></p>
+                <p id="result-location" class="result-location"></p>
+              </div>
+
+              <section class="price-guidance" aria-labelledby="guidance-heading">
+                <h3 id="guidance-heading">So sánh với tin tương tự</h3>
+                <div id="local-reference" class="local-reference"></div>
+                <p id="similar-scope" class="field-hint"></p>
+                <div id="similar-areas" class="suggestion-list"></div>
+                <p id="similar-empty" class="field-hint" hidden></p>
+              </section>
+            </div>
+          </aside>
         </div>
-      </aside>
       </section>
     </main>
   </div>
 
-  <script src="/app.js"></script>
+  <script src="/app.js" defer></script>
 </body>
 </html>
