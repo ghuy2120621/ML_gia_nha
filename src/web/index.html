@@ -16,7 +16,7 @@
         </div>
       </div>
       <nav class="page-nav" aria-label="Điều hướng chính">
-        <button class="nav-button active" type="button" data-page-target="market">Tổng quan thị trường</button>
+        <button class="nav-button active" type="button" data-page-target="market" aria-current="page">Tổng quan thị trường</button>
         <button class="nav-button" type="button" data-page-target="predict">Dự đoán giá</button>
         <button class="nav-button" type="button" data-page-target="evaluation">Đánh giá mô hình</button>
       </nav>
@@ -86,6 +86,11 @@
       </section>
 
       <section id="page-predict" class="app-page workspace-grid" aria-label="Dự đoán giá nhà" hidden>
+      <div class="page-intro">
+        <p class="eyebrow">MÔ HÌNH LASSO</p>
+        <h2>Dự đoán giá nhà</h2>
+        <p class="subtitle">Ước tính giá niêm yết dựa trên diện tích, đặc điểm căn nhà và vị trí.</p>
+      </div>
       <section class="panel form-panel" aria-labelledby="form-heading">
         <h2 id="form-heading" class="sr-only">Biểu mẫu nhập thông tin căn nhà</h2>
 
